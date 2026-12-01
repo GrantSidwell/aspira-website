@@ -6,13 +6,13 @@ import { hotspots } from '../data/hotspots';
 <Base title="3D model" description="Interactive 3D model of the Cattle Market subway entrance, Kingston.">
   <section class="section top">
     <div class="wrap">
-      <p class="eyebrow">Interactive model</p>
-      <h1>Explore the building</h1>
+      <p class="eyebrow">Interactive model · existing building</p>
+      <h1>Explore the existing building</h1>
       <p class="lede">Rotate, zoom and pan round the drum, wing and subway. The markers flag the inspection findings; select one to read more.</p>
     </div>
     <div class="wrap"><ModelViewer height="78vh" /></div>
     <div class="wrap">
-      <p class="muted small">Draft model built in Revit from site measurements. Dimensions marked as assumed in our survey notes are still being checked on site.</p>
+      <p class="muted small">The building as it stands today, modelled in Revit from site measurements. A model of the proposed scheme will follow.</p>
       <h2>Findings on the model</h2>
       <ul class="list">{hotspots.map((h) => <li><strong>{h.label}.</strong> {h.note}</li>)}</ul>
     </div>

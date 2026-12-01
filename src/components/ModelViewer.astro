@@ -1,12 +1,12 @@
 ---
 import { hotspots } from '../data/hotspots';
 interface Props { src?: string; height?: string; showHotspots?: boolean; autoRotate?: boolean; }
-const { src = '/models/the-drum.glb', height = '70vh', showHotspots = true, autoRotate = true } = Astro.props;
+const { src = '/models/the-drum-existing.glb', height = '70vh', showHotspots = true, autoRotate = true } = Astro.props;
 ---
 <div class="mv-wrap" style={`--h:${height}`}>
   <model-viewer
     src={src}
-    alt="3D model of the Cattle Market subway entrance, Kingston"
+    alt="3D model of the existing Cattle Market subway entrance, Kingston"
     camera-controls
     touch-action="pan-y"
     auto-rotate={autoRotate ? '' : undefined}

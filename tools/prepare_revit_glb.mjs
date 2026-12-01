@@ -2,7 +2,7 @@
 //
 //   node tools/prepare_revit_glb.mjs <input.glb> [output.glb]
 //
-// Default output: public/models/the-drum.glb
+// Default output: public/models/the-drum-existing.glb
 //
 // What it does:
 //  1. Drops export leftovers: Revit level markers and Blender's default "Cube".
@@ -21,7 +21,7 @@ import path from 'node:path';
 
 const [, , input, outArg] = process.argv;
 if (!input) { console.error('Usage: node tools/prepare_revit_glb.mjs <input.glb> [output.glb]'); process.exit(1); }
-const output = outArg ?? path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'public', 'models', 'the-drum.glb');
+const output = outArg ?? path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'public', 'models', 'the-drum-existing.glb');
 
 const io = new NodeIO().registerExtensions([KHRMeshQuantization]);
 const doc = await io.read(input);
@@ -90,11 +90,13 @@ const glass = mat('Glass', [0.55, 0.7, 0.75, 0.25], 0.05, true);
 const green = mat('Green paint', [0.04, 0.16, 0.1, 1], 0.5);
 const door = mat('Doors', [0.18, 0.18, 0.19, 1], 0.6);
 const roof = mat('Roof', [0.13, 0.13, 0.14, 1]);
+const lift = mat('Lift car', [0.62, 0.64, 0.66, 1], 0.35);
 const rooflight = mat('Rooflight', [0.92, 0.92, 0.86, 0.6], 0.4, true);
 const RULES = [
   [/Brick/, brick],
   [/^(Basic Roof|Gutter)/, roof],
   [/^Skylights/, rooflight],
+  [/^Elevator/, lift],
   [/^(System Panel Glazed|M_Window)/, glass],
   [/^(Rectangular Mullion|Railing|Top Rail|M_Trim)/, green],
   [/^M_Door/, door],
