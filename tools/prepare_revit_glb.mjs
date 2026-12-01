@@ -11,24 +11,25 @@
 //     fitting a circle to the drum's curtain-wall mullions.
 //  3. Gives each Revit family a material (brick, roof, concrete, glass, green paint, doors),
 //     because the export comes out as one plain grey material.
-//  4. Prunes and de-duplicates unused data.
+//  4. Prunes and de-duplicates unused data, then quantizes the meshes (KHR_mesh_quantization) to roughly halve the file size.
 // Units are left as they are: the export is already in metres (Blender applies the
 // 0.3048 feet-to-metres scale on each object), and +Y is up.
 import { NodeIO } from '@gltf-transform/core';
-import { prune, dedup, weld } from '@gltf-transform/functions';
+import { prune, dedup, weld, quantize } from '@gltf-transform/functions';
+import { KHRMeshQuantization } from '@gltf-transform/extensions';
 import path from 'node:path';
 
 const [, , input, outArg] = process.argv;
 if (!input) { console.error('Usage: node tools/prepare_revit_glb.mjs <input.glb> [output.glb]'); process.exit(1); }
 const output = outArg ?? path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'public', 'models', 'the-drum.glb');
 
-const io = new NodeIO();
+const io = new NodeIO().registerExtensions([KHRMeshQuantization]);
 const doc = await io.read(input);
 const root = doc.getRoot();
 const scene = root.getDefaultScene() ?? root.listScenes()[0];
 
 // 1. Remove export leftovers.
-const DROP = [/^Level /, /^Cube$/];
+const DROP = [/^Level /, /^Cube$/, /^Camera/];
 for (const node of root.listNodes()) {
   if (DROP.some((re) => re.test(node.getName()))) node.dispose();
 }
@@ -89,9 +90,11 @@ const glass = mat('Glass', [0.55, 0.7, 0.75, 0.25], 0.05, true);
 const green = mat('Green paint', [0.04, 0.16, 0.1, 1], 0.5);
 const door = mat('Doors', [0.18, 0.18, 0.19, 1], 0.6);
 const roof = mat('Roof', [0.13, 0.13, 0.14, 1]);
+const rooflight = mat('Rooflight', [0.92, 0.92, 0.86, 0.6], 0.4, true);
 const RULES = [
   [/Brick/, brick],
-  [/^Basic Roof/, roof],
+  [/^(Basic Roof|Gutter)/, roof],
+  [/^Skylights/, rooflight],
   [/^(System Panel Glazed|M_Window)/, glass],
   [/^(Rectangular Mullion|Railing|Top Rail|M_Trim)/, green],
   [/^M_Door/, door],
@@ -111,7 +114,8 @@ for (const node of root.listNodes()) {
   for (const prim of mesh.listPrimitives()) prim.setMaterial(m);
 }
 
-// 4. Tidy up.
-await doc.transform(dedup(), weld(), prune());
+// 4. Tidy up and shrink: quantize stores positions and normals as small integers
+// (KHR_mesh_quantization), which three.js and model-viewer read with no extra decoder.
+await doc.transform(dedup(), weld(), prune(), quantize({ quantizePosition: 16, quantizeNormal: 10 }));
 await io.write(output, doc);
 console.log('Wrote', output);
