@@ -1,12 +1,21 @@
 ---
-import { hotspots } from '../data/hotspots';
-interface Props { src?: string; height?: string; showHotspots?: boolean; autoRotate?: boolean; }
-const { src = '/models/the-drum-existing.glb', height = '70vh', showHotspots = true, autoRotate = true } = Astro.props;
+import { hotspots as existingHotspots, type Hotspot } from '../data/hotspots';
+interface Props { src?: string; height?: string; showHotspots?: boolean; autoRotate?: boolean; hotspots?: Hotspot[]; alt?: string; loading?: 'auto' | 'lazy' | 'eager'; }
+const {
+  src = '/models/the-drum-existing.glb',
+  height = '70vh',
+  showHotspots = true,
+  autoRotate = true,
+  hotspots = existingHotspots,
+  alt = '3D model of the existing Cattle Market subway entrance, Kingston',
+  loading = 'auto',
+} = Astro.props;
 ---
 <div class="mv-wrap" style={`--h:${height}`}>
   <model-viewer
     src={src}
-    alt="3D model of the existing Cattle Market subway entrance, Kingston"
+    alt={alt}
+    loading={loading}
     camera-controls
     touch-action="pan-y"
     auto-rotate={autoRotate ? '' : undefined}
@@ -23,11 +32,12 @@ const { src = '/models/the-drum-existing.glb', height = '70vh', showHotspots = t
     environment-image="neutral"
   >
     {showHotspots && hotspots.map((h) => (
-      <button class="hotspot" data-slot={`hotspot-${h.id}`} data-position={h.position} data-normal={h.normal} aria-label={h.label}>
+      <button class:list={['hotspot', h.kind]} data-slot={`hotspot-${h.id}`} data-position={h.position} data-normal={h.normal} aria-label={h.label}>
         <span class="dot"></span>
         <span class="hs-card">
           <strong>{h.label}</strong>
           <span>{h.note}</span>
+          {h.level && <em class="hs-level">{h.level}</em>}
           {h.section && <a href={`/project/${h.section}`}>Read in the report</a>}
         </span>
       </button>
@@ -66,6 +76,8 @@ const { src = '/models/the-drum-existing.glb', height = '70vh', showHotspots = t
   .hotspot .dot { display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--brick); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
   .hotspot .hs-card { display: none; position: absolute; left: 30px; top: -10px; width: 240px; text-align: left; background: #fff; color: var(--ink); border-radius: 10px; padding: 12px 14px; font-size: .85rem; line-height: 1.45; box-shadow: 0 8px 30px rgba(0,0,0,.18); }
   .hotspot .hs-card strong { display: block; font-family: var(--serif); font-size: 1rem; margin-bottom: 4px; }
+  .hotspot.proposed .dot { background: var(--green-2); }
+  .hotspot .hs-level { display: block; font-style: normal; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brick); margin-top: 6px; }
   .hotspot .hs-card a { display: inline-block; margin-top: 6px; }
   .hotspot:hover .hs-card, .hotspot:focus .hs-card, .hotspot:focus-within .hs-card { display: block; }
   .hotspot[data-visible="false"] { opacity: .25; }

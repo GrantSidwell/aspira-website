@@ -9,6 +9,8 @@ export type Hotspot = {
   position: string; // "x y z"
   normal: string;   // "x y z" surface direction
   section?: string; // report section slug to link to
+  level?: string;   // e.g. "Basement", shown on the card
+  kind?: 'proposed';
 };
 
 export const hotspots: Hotspot[] = [
@@ -43,5 +45,60 @@ export const hotspots: Hotspot[] = [
     position: '-2.6 4.48 8.96',
     normal: '-0.51 0.85 -0.13',
     section: '02-inspection-and-pathology',
+  },
+];
+
+// Proposed scheme (public/models/the-drum-proposed.glb, Revit "future" view of 1 Dec 2026).
+// Same origin and axes as the existing model, so the two line up.
+export const proposedHotspots: Hotspot[] = [
+  {
+    id: 'cafe',
+    label: 'Café with awning',
+    note: 'The end of the office wing becomes a small café, with a walk-up serving hatch under a new awning facing the street.',
+    position: '-5.4 2.45 17.1',
+    normal: '-0.3 0.95 0',
+    level: 'Ground floor',
+    section: '04-rehabilitation-and-adaptation',
+    kind: 'proposed',
+  },
+  {
+    id: 'cycles',
+    label: 'Cycle storage',
+    note: 'New cycle parking at street level, with wheel channels on the stair so bikes can be pushed up and down.',
+    position: '0.15 1.25 10.6',
+    normal: '0 1 0',
+    level: 'Ground floor',
+    section: '04-rehabilitation-and-adaptation',
+    kind: 'proposed',
+  },
+  {
+    id: 'retail',
+    label: 'Basement retail unit',
+    note: 'A new retail space opening off the subway, bringing activity and passive surveillance back to the underpass.',
+    position: '-5.6 -4.0 -3.1',
+    normal: '0 1 0',
+    level: 'Basement',
+    section: '04-rehabilitation-and-adaptation',
+    kind: 'proposed',
+  },
+  {
+    id: 'wc',
+    label: 'Accessible toilet',
+    note: 'A new accessible WC at basement level, next to the lifts.',
+    position: '-0.45 -4.0 6.6',
+    normal: '0 1 0',
+    level: 'Basement',
+    section: '04-rehabilitation-and-adaptation',
+    kind: 'proposed',
+  },
+  {
+    id: 'staff',
+    label: 'Staff storage and changing',
+    note: 'Back-of-house storage and a changing area for café and retail staff.',
+    position: '-2.5 -4.0 5.9',
+    normal: '0 1 0',
+    level: 'Basement',
+    section: '04-rehabilitation-and-adaptation',
+    kind: 'proposed',
   },
 ];
