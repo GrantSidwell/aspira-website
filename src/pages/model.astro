@@ -1,25 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
 import ModelViewer from '../components/ModelViewer.astro';
-import { hotspots } from '../data/hotspots';
+import { hotspots, proposedHotspots } from '../data/hotspots';
 ---
-<Base title="3D model" description="Interactive 3D model of the Cattle Market subway entrance, Kingston.">
+<Base title="3D model" description="Interactive 3D models of the Cattle Market subway entrance, Kingston: the building today and the proposed scheme.">
   <section class="section top">
     <div class="wrap">
-      <p class="eyebrow">Interactive model · existing building</p>
-      <h1>Explore the existing building</h1>
-      <p class="lede">Rotate, zoom and pan round the drum, wing and subway. The markers flag the inspection findings; select one to read more.</p>
+      <p class="eyebrow">Interactive model · <span data-view-text="existing">existing building</span><span data-view-text="proposed" hidden>proposed scheme</span></p>
+      <h1><span data-view-text="existing">Explore the existing building</span><span data-view-text="proposed" hidden>Explore the proposed scheme</span></h1>
+      <p class="lede">Rotate, zoom and pan round the drum, wing and subway. Switch between the building today and our proposals; select a marker to read more.</p>
+      <div class="toggle" role="tablist" aria-label="Choose a model">
+        <button role="tab" data-view="existing" aria-selected="true">Existing</button>
+        <button role="tab" data-view="proposed" aria-selected="false">Proposed</button>
+      </div>
     </div>
-    <div class="wrap"><ModelViewer height="78vh" /></div>
     <div class="wrap">
-      <p class="muted small">The building as it stands today, modelled in Revit from site measurements. A model of the proposed scheme will follow.</p>
-      <h2>Findings on the model</h2>
-      <ul class="list">{hotspots.map((h) => <li><strong>{h.label}.</strong> {h.note}</li>)}</ul>
+      <div data-panel="existing"><ModelViewer height="78vh" /></div>
+      <div data-panel="proposed" hidden>
+        <ModelViewer height="78vh" src="/models/the-drum-proposed.glb" hotspots={proposedHotspots} alt="3D model of the proposed scheme for the Cattle Market subway entrance, Kingston" loading="lazy" />
+      </div>
+    </div>
+    <div class="wrap">
+      <div data-panel="existing">
+        <p class="muted small">The building as it stands today, modelled in Revit from site measurements.</p>
+        <h2>Findings on the model</h2>
+        <ul class="list">{hotspots.map((h) => <li><strong>{h.label}.</strong> {h.note}</li>)}</ul>
+      </div>
+      <div data-panel="proposed" hidden>
+        <p class="muted small">Our proposed scheme, modelled in Revit. The basement rooms sit below the subway floor: zoom in and look up from underneath, or use the markers.</p>
+        <h2>What changes</h2>
+        <ul class="list">{proposedHotspots.map((h) => <li><strong>{h.label}</strong> <span class="tag">{h.level}</span> {h.note}</li>)}</ul>
+      </div>
     </div>
   </section>
 </Base>
+<script>
+  const show = (view: string) => {
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((el) => { el.hidden = el.dataset.panel !== view; });
+    document.querySelectorAll<HTMLElement>('[data-view-text]').forEach((el) => { el.hidden = el.dataset.viewText !== view; });
+    document.querySelectorAll<HTMLButtonElement>('.toggle [data-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === view)));
+    const url = new URL(location.href);
+    if (view === 'proposed') url.searchParams.set('view', 'proposed'); else url.searchParams.delete('view');
+    history.replaceState(null, '', url);
+  };
+  document.querySelectorAll<HTMLButtonElement>('.toggle [data-view]').forEach((b) => b.addEventListener('click', () => show(b.dataset.view!)));
+  if (new URLSearchParams(location.search).get('view') === 'proposed') show('proposed');
+</script>
 <style>
   .top { padding-top: 48px; }
   .small { font-size: .85rem; margin-top: 24px; }
   .list { padding-left: 1.2rem; }
+  .list .tag { margin-right: .3rem; }
+  .toggle { display: inline-flex; gap: 4px; padding: 4px; margin: .4rem 0 1.4rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; }
+  .toggle button { font: 500 .95rem var(--sans); padding: .55rem 1.2rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+  .toggle button[aria-selected="true"] { background: var(--green); color: #fff; }
+  [hidden] { display: none !important; }
 </style>

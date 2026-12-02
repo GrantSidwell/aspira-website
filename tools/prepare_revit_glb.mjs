@@ -3,6 +3,7 @@
 //   node tools/prepare_revit_glb.mjs <input.glb> [output.glb]
 //
 // Default output: public/models/the-drum-existing.glb
+// Proposed scheme: node tools/prepare_revit_glb.mjs <export.glb> public/models/the-drum-proposed.glb
 //
 // What it does:
 //  1. Drops export leftovers: Revit level markers and Blender's default "Cube".
@@ -29,7 +30,7 @@ const root = doc.getRoot();
 const scene = root.getDefaultScene() ?? root.listScenes()[0];
 
 // 1. Remove export leftovers.
-const DROP = [/^Level /, /^Cube$/, /^Camera/];
+const DROP = [/^Level /, /^Cube$/, /^Camera/, /^3D View/];
 for (const node of root.listNodes()) {
   if (DROP.some((re) => re.test(node.getName()))) node.dispose();
 }
@@ -92,11 +93,21 @@ const door = mat('Doors', [0.18, 0.18, 0.19, 1], 0.6);
 const roof = mat('Roof', [0.13, 0.13, 0.14, 1]);
 const lift = mat('Lift car', [0.62, 0.64, 0.66, 1], 0.35);
 const rooflight = mat('Rooflight', [0.92, 0.92, 0.86, 0.6], 0.4, true);
+// Proposed-scheme fittings (future model): café awning, cycle racks and wheel channels, WC, counters.
+const awning = mat('Awning', [0.55, 0.18, 0.12, 1], 0.9);
+const steel = mat('Galvanised steel', [0.7, 0.71, 0.72, 1], 0.35);
+const sanitary = mat('Sanitaryware', [0.95, 0.95, 0.94, 1], 0.2);
+const worktop = mat('Worktop', [0.6, 0.48, 0.34, 1], 0.6);
 const RULES = [
   [/Brick/, brick],
   [/^(Basic Roof|Gutter)/, roof],
   [/^Skylights/, rooflight],
   [/^Elevator/, lift],
+  [/Awning/, awning],
+  [/^(NLRS_|EcoUittrekgoot|M_Sink)/, steel],
+  [/^ASH_/, sanitary],
+  [/^M_Counter/, worktop],
+  [/^Windows_Ready-Access/, green],
   [/^(System Panel Glazed|M_Window)/, glass],
   [/^(Rectangular Mullion|Railing|Top Rail|M_Trim)/, green],
   [/^M_Door/, door],
