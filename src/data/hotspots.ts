@@ -11,6 +11,7 @@ export type Hotspot = {
   section?: string; // report section slug to link to
   level?: string;   // e.g. "Basement", shown on the card
   kind?: 'proposed';
+  onRoof?: boolean;  // sits on a roof, so it is hidden when the roofs are switched off
 };
 
 export const hotspots: Hotspot[] = [
@@ -43,6 +44,7 @@ export const hotspots: Hotspot[] = [
     label: 'Raised lift block',
     note: 'Example: flashings where the raised block meets the lower roofs; ventilation of the lift motor room.',
     position: '-2.6 4.48 8.96',
+    onRoof: true,
     normal: '-0.51 0.85 -0.13',
     section: '02-inspection-and-pathology',
   },
