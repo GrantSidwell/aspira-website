@@ -1,6 +1,6 @@
 ---
 import { hotspots as existingHotspots, type Hotspot } from '../data/hotspots';
-interface Props { src?: string; height?: string; showHotspots?: boolean; autoRotate?: boolean; hotspots?: Hotspot[]; alt?: string; loading?: 'auto' | 'lazy' | 'eager'; }
+interface Props { src?: string; height?: string; showHotspots?: boolean; autoRotate?: boolean; hotspots?: Hotspot[]; alt?: string; loading?: 'auto' | 'lazy' | 'eager'; roofToggle?: boolean; }
 const {
   src = '/models/the-drum-existing.glb',
   height = '70vh',
@@ -9,6 +9,7 @@ const {
   hotspots = existingHotspots,
   alt = '3D model of the existing Cattle Market subway entrance, Kingston',
   loading = 'auto',
+  roofToggle = false,
 } = Astro.props;
 ---
 <div class="mv-wrap" style={`--h:${height}`}>
@@ -32,7 +33,7 @@ const {
     environment-image="neutral"
   >
     {showHotspots && hotspots.map((h) => (
-      <button class:list={['hotspot', h.kind]} data-slot={`hotspot-${h.id}`} data-position={h.position} data-normal={h.normal} aria-label={h.label}>
+      <button class:list={['hotspot', h.kind]} data-on-roof={h.onRoof ? '' : undefined} data-slot={`hotspot-${h.id}`} data-position={h.position} data-normal={h.normal} aria-label={h.label}>
         <span class="dot"></span>
         <span class="hs-card">
           <strong>{h.label}</strong>
@@ -42,7 +43,12 @@ const {
         </span>
       </button>
     ))}
-      </model-viewer>
+    {roofToggle && (
+      <button class="roof-toggle" type="button" aria-pressed="false" title="Hide the roofs to look inside">
+        <span class="rt-on">Roofs on</span><span class="rt-off">Roofs off</span>
+      </button>
+    )}
+  </model-viewer>
   <p class="mv-help">Drag to rotate · scroll or pinch to zoom · right-drag or two-finger drag to pan</p>
   <p class="mv-pick" hidden></p>
 </div>
@@ -52,6 +58,47 @@ const {
   // before model-viewer loads and scans its children.
   document.querySelectorAll<HTMLElement>('.hotspot[data-slot]').forEach((h) => { h.slot = h.dataset.slot!; });
   import('@google/model-viewer');
+
+  // Roofs on/off: hides every part that uses the Roof material (roof slopes and gutters)
+  // and the drum rooflight, so you can look down into the rooms. Uses model-viewer's
+  // material API, so it works on any Revit export that went through tools/prepare_revit_glb.mjs.
+  const ROOF_MATERIALS = ['Roof', 'Rooflight'];
+  const original = new WeakMap<object, { mode: string; cutoff: number; color: number[] }>();
+  let roofsOff = new URLSearchParams(location.search).get('roofs') === 'off';
+  const applyRoofs = (mv: any) => {
+    for (const m of mv.model?.materials ?? []) {
+      if (!ROOF_MATERIALS.includes(m.name)) continue;
+      const pbr = m.pbrMetallicRoughness;
+      if (!original.has(m)) original.set(m, { mode: m.getAlphaMode(), cutoff: m.getAlphaCutoff(), color: [...pbr.baseColorFactor] });
+      const o = original.get(m)!;
+      if (roofsOff) {
+        m.setAlphaMode('MASK'); m.setAlphaCutoff(0.5);
+        pbr.setBaseColorFactor([o.color[0], o.color[1], o.color[2], 0]);
+      } else {
+        m.setAlphaMode(o.mode); m.setAlphaCutoff(o.cutoff);
+        pbr.setBaseColorFactor(o.color);
+      }
+    }
+    mv.querySelectorAll('.hotspot[data-on-roof]').forEach((h: HTMLElement) => { h.hidden = roofsOff; });
+  };
+  const viewers = [...document.querySelectorAll<any>('model-viewer')].filter((mv) => mv.querySelector('.roof-toggle'));
+  const sync = () => {
+    viewers.forEach((mv) => {
+      mv.querySelector('.roof-toggle').setAttribute('aria-pressed', String(roofsOff));
+      if (mv.loaded) applyRoofs(mv);
+    });
+  };
+  viewers.forEach((mv) => {
+    mv.addEventListener('load', () => applyRoofs(mv));
+    mv.querySelector('.roof-toggle').addEventListener('click', () => {
+      roofsOff = !roofsOff;
+      const url = new URL(location.href);
+      if (roofsOff) url.searchParams.set('roofs', 'off'); else url.searchParams.delete('roofs');
+      history.replaceState(null, '', url);
+      sync();
+    });
+  });
+  sync();
   // Developer helper: open any page with ?pick=1 and click the model to get hotspot coordinates.
   if (new URLSearchParams(location.search).has('pick')) {
     document.querySelectorAll('model-viewer').forEach((mv: any) => {
@@ -81,4 +128,11 @@ const {
   .hotspot .hs-card a { display: inline-block; margin-top: 6px; }
   .hotspot:hover .hs-card, .hotspot:focus .hs-card, .hotspot:focus-within .hs-card { display: block; }
   .hotspot[data-visible="false"] { opacity: .25; }
+  .hotspot[hidden] { display: none; }
+  .roof-toggle { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: .45rem; font: 500 .9rem var(--sans); padding: .5rem .95rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.92); color: var(--ink); cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+  .roof-toggle::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--green-2); }
+  .roof-toggle[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); }
+  .roof-toggle[aria-pressed="true"]::before { background: var(--brick); }
+  .roof-toggle .rt-off, .roof-toggle[aria-pressed="true"] .rt-on { display: none; }
+  .roof-toggle[aria-pressed="true"] .rt-off { display: inline; }
 </style>

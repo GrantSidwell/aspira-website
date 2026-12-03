@@ -8,16 +8,16 @@ import { hotspots, proposedHotspots } from '../data/hotspots';
     <div class="wrap">
       <p class="eyebrow">Interactive model · <span data-view-text="existing">existing building</span><span data-view-text="proposed" hidden>proposed scheme</span></p>
       <h1><span data-view-text="existing">Explore the existing building</span><span data-view-text="proposed" hidden>Explore the proposed scheme</span></h1>
-      <p class="lede">Rotate, zoom and pan round the drum, wing and subway. Switch between the building today and our proposals; select a marker to read more.</p>
+      <p class="lede">Rotate, zoom and pan round the drum, wing and subway. Switch between the building today and our proposals; select a marker to read more, or switch the roofs off to look inside.</p>
       <div class="toggle" role="tablist" aria-label="Choose a model">
         <button role="tab" data-view="existing" aria-selected="true">Existing</button>
         <button role="tab" data-view="proposed" aria-selected="false">Proposed</button>
       </div>
     </div>
     <div class="wrap">
-      <div data-panel="existing"><ModelViewer height="78vh" /></div>
+      <div data-panel="existing"><ModelViewer height="78vh" roofToggle /></div>
       <div data-panel="proposed" hidden>
-        <ModelViewer height="78vh" src="/models/the-drum-proposed.glb" hotspots={proposedHotspots} alt="3D model of the proposed scheme for the Cattle Market subway entrance, Kingston" loading="lazy" />
+        <ModelViewer height="78vh" src="/models/the-drum-proposed.glb" hotspots={proposedHotspots} alt="3D model of the proposed scheme for the Cattle Market subway entrance, Kingston" loading="lazy" roofToggle />
       </div>
     </div>
     <div class="wrap">
