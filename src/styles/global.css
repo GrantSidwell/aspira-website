@@ -50,3 +50,10 @@ h3 { font-size: 1.3rem; margin: 0 0 .5rem; }
 .prose .fig figcaption strong { color: var(--ink); font-weight: 600; }
 .small { font-size: .88rem; }
 @media (max-width: 720px) { .prose .figs { grid-template-columns: 1fr; width: 100%; } }
+
+/* Tables in report sections */
+.prose table { width: 100%; border-collapse: collapse; margin: 1.2rem 0 1.6rem; font-size: .95rem; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
+.prose th { font-weight: 600; background: rgba(0,0,0,.03); }
+.prose p.small { color: var(--ink-soft); }
+@media (max-width: 720px) { .prose table { display: block; overflow-x: auto; } }
