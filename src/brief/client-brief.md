@@ -81,7 +81,7 @@ We need a presentation to our board on 17 December 2026 and the final report by 
 **Information we will provide**
 
 - The Council's disposal report of 20 March 2025 (attached).
-- Any further records are for Aspira to request. We understand you have already requested Arup's RIBA Stage 1 (concept design) report under the Environmental Information Regulations, and the response may take up to 20 working days.
+- Any further records are for Aspira to request. We understand Aspira has already requested Arup's RIBA Stage 1 (concept design) report from the Royal Borough of Kingston upon Thames, in a private capacity, under the Environmental Information Regulations, and the response may take up to 20 working days.
 
 **Constraints**
 
