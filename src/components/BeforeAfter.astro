@@ -1,0 +1,92 @@
+---
+// Before/after image comparison. Drag, swipe or use the arrow keys to move the divider.
+// Both images must have the same size and framing (see public/images/hero/).
+interface Props {
+  before: string;
+  after: string;
+  beforeAlt: string;
+  afterAlt: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  start?: number; // starting divider position, 0-100
+  note?: string;
+}
+const { before, after, beforeAlt, afterAlt, beforeLabel = 'Today', afterLabel = 'Our proposal', start = 50, note } = Astro.props;
+---
+<figure class="ba">
+  <div class="ba-frame" style={`--pos:${start}%`} data-ba>
+    <img class="ba-img" src={after} alt={afterAlt} width="1312" height="680" fetchpriority="high" draggable="false" />
+    <div class="ba-before" aria-hidden="false">
+      <img class="ba-img" src={before} alt={beforeAlt} width="1312" height="680" fetchpriority="high" draggable="false" />
+    </div>
+    <span class="ba-tag left">{beforeLabel}</span>
+    <span class="ba-tag right">{afterLabel}</span>
+    <div class="ba-handle" aria-hidden="true"><span class="ba-knob">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span></div>
+    <input class="ba-range" type="range" min="0" max="100" step="0.5" value={start} aria-label={`Slide to compare: ${beforeLabel} and ${afterLabel}`} />
+  </div>
+  {note && <figcaption class="ba-note">{note}</figcaption>}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ba]').forEach((frame) => {
+    const range = frame.querySelector<HTMLInputElement>('.ba-range')!;
+    const set = (pct: number) => {
+      const p = Math.max(0, Math.min(100, pct));
+      frame.style.setProperty('--pos', p + '%');
+      range.value = String(p);
+      frame.classList.toggle('hide-l', p < 22);
+      frame.classList.toggle('hide-r', p > 78);
+    };
+    const fromEvent = (e: PointerEvent) => {
+      const r = frame.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    let dragging = false;
+    frame.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      frame.classList.add('active', 'touched');
+      frame.setPointerCapture(e.pointerId);
+      fromEvent(e);
+    });
+    frame.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
+    const stop = () => { dragging = false; frame.classList.remove('active'); };
+    frame.addEventListener('pointerup', stop);
+    frame.addEventListener('pointercancel', stop);
+    range.addEventListener('input', () => { frame.classList.add('touched'); set(Number(range.value)); });
+  });
+</script>
+
+<style>
+  .ba { margin: 0; }
+  .ba-frame {
+    position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 1312 / 680;
+    background: var(--paper-2); cursor: ew-resize; user-select: none; -webkit-user-select: none;
+    touch-action: pan-y; /* horizontal swipes move the slider, vertical ones still scroll the page */
+    box-shadow: 0 18px 40px -24px rgba(22, 32, 27, .55);
+  }
+  .ba-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 0; pointer-events: none; }
+  .ba-handle::before { content: ''; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: #fff; box-shadow: 0 0 8px rgba(0,0,0,.35); }
+  .ba-knob {
+    position: absolute; top: 50%; left: 0; width: 46px; height: 46px; transform: translate(-50%, -50%);
+    border-radius: 50%; background: #fff; color: var(--green); display: grid; place-items: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.3); transition: transform .15s;
+  }
+  .ba-frame.active .ba-knob { transform: translate(-50%, -50%) scale(1.1); }
+  .ba-frame:not(.touched) .ba-knob { animation: ba-hint 2.4s ease-in-out 1s 2; }
+  @keyframes ba-hint { 0%, 100% { margin-left: 0; } 25% { margin-left: -10px; } 75% { margin-left: 10px; } }
+  .ba-tag {
+    position: absolute; top: 14px; padding: .25rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 600;
+    letter-spacing: .04em; background: rgba(22, 32, 27, .72); color: #fff; pointer-events: none; transition: opacity .2s;
+  }
+  .ba-frame.hide-l .ba-tag.left, .ba-frame.hide-r .ba-tag.right { opacity: 0; }
+  .ba-tag.left { left: 14px; }
+  .ba-tag.right { right: 14px; background: rgba(181, 83, 47, .9); }
+  .ba-range { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .ba-frame:has(.ba-range:focus-visible) { outline: 3px solid var(--brick); outline-offset: 3px; }
+  .ba-note { margin-top: .6rem; font-size: .82rem; color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { .ba-knob { animation: none !important; } }
+</style>

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ModelViewer from '../components/ModelViewer.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
 import { site } from '../data/site';
 import { team } from '../data/team';
 import { getCollection } from 'astro:content';
@@ -21,7 +21,13 @@ const services = [
         <p class="lede">Aspira inspects, diagnoses and plans the future of buildings with character. Our current commission: the {site.project.name} on {site.project.location}.</p>
         <p class="ctas"><a class="btn" href="/model">Explore the building in 3D</a> <a class="btn ghost" href="/model?view=proposed">See our proposals</a> <a class="btn ghost" href="/project">Read the report</a></p>
       </div>
-      <ModelViewer height="min(64vh, 560px)" showHotspots={false} />
+      <BeforeAfter
+        before="/images/hero/before.jpg"
+        after="/images/hero/after.jpg"
+        beforeAlt="The Cattle Market subway entrance on Wheatfield Way today: brick buildings, overgrown planting and a closed site behind a low wall."
+        afterAlt="Concept of the same view after our proposals: a café terrace under a canopy, new planting and a painted wayfinding mural to the leisure centre, library and museum."
+        note="Drag or swipe across to compare. Left: Google Street View. Right: AI-assisted concept image, not to scale."
+      />
     </div>
   </section>
 
