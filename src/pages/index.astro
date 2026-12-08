@@ -36,7 +36,17 @@ const services = [
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Vision and mission</p>
-      <h2 class="narrow">Placeholder: one sentence on why Aspira exists, and one on how you work.</h2>
+      <h2 class="vision">We believe every building has value, even when that value has been forgotten.</h2>
+      <div class="vm-grid">
+        <div>
+          <h3>Who we serve</h3>
+          <p class="muted">Aspira serves private and public sector clients who want to unlock the value in forgotten buildings.</p>
+        </div>
+        <div>
+          <h3>Our mission</h3>
+          <p class="muted">We rehabilitate buildings through logical, innovative and sustainable solutions.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -81,6 +91,10 @@ const services = [
   .hero-media { margin-top: 40px; }
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
   .narrow { max-width: 30ch; }
+  .vision { max-width: 24ch; }
+  .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin-top: 36px; max-width: 900px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .vm-grid p { margin: 0; font-size: 1.05rem; }
+  @media (max-width: 640px) { .vm-grid { grid-template-columns: 1fr; } }
   .alt { background: var(--paper-2); }
   .four { grid-template-columns: repeat(4, 1fr); }
   .toc { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
