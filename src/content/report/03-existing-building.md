@@ -10,6 +10,10 @@ The drawings below record the building as it stands today: the drum entrance, th
 
 Explore the same building in 3D on the [interactive model](/model).
 
+## How we established the existing structure
+
+Access to the drum and subway was limited because of antisocial behaviour and security concerns, so our inspection was external only. To fill the gap, we made a request under the Environmental Information Regulations 2004 (similar to a Freedom of Information request) to the Royal Borough of Kingston upon Thames, in a private capacity. This gave us Arup's RIBA Stage 1 report (Arup, 2023), which includes detailed drawings of the Cattle Market car park, basement and subway. Those drawings showed us the existing structure, so our own existing and proposed drawings are based on it rather than on assumptions.
+
 ## Plans
 
 <div class="figs">
