@@ -18,9 +18,13 @@ const services = [
       <div>
         <p class="eyebrow">Building surveying consultancy</p>
         <h1>{site.tagline}.</h1>
+      </div>
+      <div class="hero-copy">
         <p class="lede">Aspira inspects, diagnoses and plans the future of buildings with character. Our current commission: the {site.project.name} on {site.project.location}.</p>
         <p class="ctas"><a class="btn" href="/model">Explore the building in 3D</a> <a class="btn ghost" href="/model?view=proposed">See our proposals</a> <a class="btn ghost" href="/project">Read the report</a></p>
       </div>
+    </div>
+    <div class="hero-media">
       <BeforeAfter
         before="/images/hero/before.jpg"
         after="/images/hero/after.jpg"
@@ -70,8 +74,13 @@ const services = [
   </section>
 </Base>
 <style>
-  .hero { padding: 56px 0 72px; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
+  .hero { padding: 48px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; }
+  .hero-grid h1 { margin-bottom: 0; font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+  .hero-copy .lede { margin-top: 0; }
+  .hero-copy .ctas { margin-bottom: 0; }
+  /* The slider runs wider than the text column, close to full width on desktop */
+  .hero-media { max-width: 1480px; margin: 36px auto 0; padding: 0 24px; }
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
   .narrow { max-width: 30ch; }
   .alt { background: var(--paper-2); }
@@ -84,5 +93,6 @@ const services = [
   .person span:last-child { opacity: .7; font-size: .9rem; }
   .av { width: 56px; height: 56px; border-radius: 50%; background: var(--brick); display: grid; place-items: center; font-family: var(--serif); font-size: 1.2rem; margin-bottom: 10px; }
   @media (max-width: 900px) { .hero-grid, .four { grid-template-columns: 1fr 1fr; } .hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .hero { padding-top: 32px; } .hero-media { padding: 0 8px; margin-top: 28px; } }
   @media (max-width: 560px) { .four { grid-template-columns: 1fr; } }
 </style>
