@@ -9,9 +9,15 @@ import { hotspots, proposedHotspots } from '../data/hotspots';
       <p class="eyebrow">Interactive model · <span data-view-text="existing">existing building</span><span data-view-text="proposed" hidden>proposed scheme</span></p>
       <h1><span data-view-text="existing">Explore the existing building</span><span data-view-text="proposed" hidden>Explore the proposed scheme</span></h1>
       <p class="lede">Rotate, zoom and pan round the drum, wing and subway. Switch between the building today and our proposals; select a marker to read more, or switch the roofs off to look inside.</p>
-      <div class="toggle" role="tablist" aria-label="Choose a model">
-        <button role="tab" data-view="existing" aria-selected="true">Existing</button>
-        <button role="tab" data-view="proposed" aria-selected="false">Proposed</button>
+      <div class="controls">
+        <div class="toggle" role="tablist" aria-label="Choose a model">
+          <button role="tab" data-view="existing" aria-selected="true">Existing</button>
+          <button role="tab" data-view="proposed" aria-selected="false">Proposed</button>
+        </div>
+        <a class="btn pack" href="/downloads/cattle-market-drum-drawing-pack.pdf" download="Cattle Market drum drawing pack.pdf">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download drawing pack <span class="meta">PDF, A3, 11 MB</span>
+        </a>
       </div>
     </div>
     <div class="wrap">
@@ -51,7 +57,12 @@ import { hotspots, proposedHotspots } from '../data/hotspots';
   .small { font-size: .85rem; margin-top: 24px; }
   .list { padding-left: 1.2rem; }
   .list .tag { margin-right: .3rem; }
-  .toggle { display: inline-flex; gap: 4px; padding: 4px; margin: .4rem 0 1.4rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: .4rem 0 1.4rem; }
+  .pack { display: inline-flex; align-items: center; gap: .5rem; }
+  .pack { white-space: nowrap; }
+  .pack .meta { font-size: .8rem; opacity: .75; font-weight: 400; }
+  @media (max-width: 560px) { .pack .meta { display: none; } }
+  .toggle { display: inline-flex; gap: 4px; padding: 4px; margin: 0; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; }
   .toggle button { font: 500 .95rem var(--sans); padding: .55rem 1.2rem; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); cursor: pointer; }
   .toggle button[aria-selected="true"] { background: var(--green); color: #fff; }
   [hidden] { display: none !important; }
