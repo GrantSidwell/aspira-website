@@ -98,8 +98,10 @@ const awning = mat('Awning', [0.55, 0.18, 0.12, 1], 0.9);
 const steel = mat('Galvanised steel', [0.7, 0.71, 0.72, 1], 0.35);
 const sanitary = mat('Sanitaryware', [0.95, 0.95, 0.94, 1], 0.2);
 const worktop = mat('Worktop', [0.6, 0.48, 0.34, 1], 0.6);
+const solar = mat('Solar panel', [0.05, 0.07, 0.12, 1], 0.25);
 const RULES = [
   [/Brick/, brick],
+  [/Sundeck|Sunmodule/, solar],
   [/^(Basic Roof|Gutter)/, roof],
   [/^Skylights/, rooflight],
   [/^Elevator/, lift],
