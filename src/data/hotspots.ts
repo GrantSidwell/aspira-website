@@ -50,7 +50,7 @@ export const hotspots: Hotspot[] = [
   },
 ];
 
-// Proposed scheme (public/models/the-drum-proposed.glb, Revit "future" view of 1 Dec 2026).
+// Proposed scheme (public/models/the-drum-proposed.glb, Revit "future" view, updated 8 Dec 2026).
 // Same origin and axes as the existing model, so the two line up.
 export const proposedHotspots: Hotspot[] = [
   {
@@ -67,7 +67,7 @@ export const proposedHotspots: Hotspot[] = [
     id: 'cycles',
     label: 'Cycle storage',
     note: 'New cycle parking at street level, with wheel channels on the stair so bikes can be pushed up and down.',
-    position: '0.15 1.25 10.6',
+    position: '5.8 1.25 23.2',
     normal: '0 1 0',
     level: 'Ground floor',
     section: '04-rehabilitation-and-adaptation',
