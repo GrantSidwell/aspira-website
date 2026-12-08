@@ -39,3 +39,14 @@ h3 { font-size: 1.3rem; margin: 0 0 .5rem; }
 .notice { margin: 0; padding: .6rem 0; background: #f6e3c6; color: #5a3a12; font-size: .9rem; border-bottom: 1px solid #e7c999; }
 .notice .wrap { display: block; }
 @media (max-width: 640px) { .wrap { padding: 0 16px; } .section { padding: 56px 0; } }
+
+/* Drawing and render galleries in report sections (Markdown: <div class="figs"><figure class="fig wide">…) */
+.prose .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: min(calc(100vw - 48px), calc(var(--max) - 48px)); margin: 1.4rem 0 2rem; }
+.prose .fig { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.prose .fig.wide { grid-column: 1 / -1; }
+.prose .fig a { display: block; }
+.prose .fig img { width: 100%; height: auto; }
+.prose .fig figcaption { padding: .7rem 1rem .9rem; font-size: .9rem; color: var(--ink-soft); border-top: 1px solid var(--line); }
+.prose .fig figcaption strong { color: var(--ink); font-weight: 600; }
+.small { font-size: .88rem; }
+@media (max-width: 720px) { .prose .figs { grid-template-columns: 1fr; width: 100%; } }
