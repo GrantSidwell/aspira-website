@@ -50,7 +50,7 @@ export const hotspots: Hotspot[] = [
   },
 ];
 
-// Proposed scheme (public/models/the-drum-proposed.glb, Revit "future" view, updated 8 Dec 2026).
+// Proposed scheme (public/models/the-drum-proposed.glb, Revit "3D_Final" export of 8 Dec 2026).
 // Same origin and axes as the existing model, so the two line up.
 export const proposedHotspots: Hotspot[] = [
   {
@@ -100,6 +100,37 @@ export const proposedHotspots: Hotspot[] = [
     position: '-2.5 -4.0 5.9',
     normal: '0 1 0',
     level: 'Basement',
+    section: '04-rehabilitation-and-adaptation',
+    kind: 'proposed',
+  },
+  {
+    id: 'solar',
+    label: 'Solar panels',
+    note: 'A row of photovoltaic panels on the south-facing roof slope of the south building.',
+    position: '3.5 4.5 28.2',
+    normal: '0 0.85 0.53',
+    level: 'Roof',
+    section: '05-sustainability-and-carbon',
+    kind: 'proposed',
+    onRoof: true,
+  },
+  {
+    id: 'beds',
+    label: 'Raised beds reinstated',
+    note: 'The low brick raised planting beds by the café end of the wing are brought back into use.',
+    position: '-3.7 0.75 20.1',
+    normal: '0 1 0',
+    level: 'Ground floor',
+    section: '04-rehabilitation-and-adaptation',
+    kind: 'proposed',
+  },
+  {
+    id: 'toilets',
+    label: 'Accessible toilets',
+    note: 'Two accessible toilets in the south building, at street level.',
+    position: '-0.96 1.2 25.7',
+    normal: '0 1 0',
+    level: 'Ground floor',
     section: '04-rehabilitation-and-adaptation',
     kind: 'proposed',
   },
