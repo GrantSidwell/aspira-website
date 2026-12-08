@@ -104,7 +104,7 @@ const RULES = [
   [/^Skylights/, rooflight],
   [/^Elevator/, lift],
   [/Awning/, awning],
-  [/^(NLRS_|EcoUittrekgoot|M_Sink)/, steel],
+  [/^(NLRS_|EcoUittrekgoot|M_Sink|Bollard)/, steel],
   [/^ASH_/, sanitary],
   [/^M_Counter/, worktop],
   [/^Windows_Ready-Access/, green],
