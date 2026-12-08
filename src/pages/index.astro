@@ -24,7 +24,7 @@ const services = [
         <p class="ctas"><a class="btn" href="/model">Explore the building in 3D</a> <a class="btn ghost" href="/model?view=proposed">See our proposals</a> <a class="btn ghost" href="/project">Read the report</a></p>
       </div>
     </div>
-    <div class="hero-media">
+    <div class="wrap hero-media">
       <BeforeAfter
         before="/images/hero/before.jpg"
         after="/images/hero/after.jpg"
@@ -75,12 +75,15 @@ const services = [
 </Base>
 <style>
   .hero { padding: 48px 0 72px; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px 48px; align-items: start; }
   .hero-grid h1 { margin-bottom: 0; font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
-  .hero-copy .lede { margin-top: 0; }
-  .hero-copy .ctas { margin-bottom: 0; }
-  /* The slider runs wider than the text column, close to full width on desktop */
-  .hero-media { max-width: 1480px; margin: 36px auto 0; padding: 0 24px; }
+  /* Line the intro text up with the top of the heading (below the eyebrow) */
+  .hero-copy { padding-top: calc(.78rem * 1.6 + .8rem + .5rem); }
+  .hero-copy .lede { margin-top: 0; max-width: none; }
+  .hero-copy .ctas { margin: 24px 0 0; flex-wrap: nowrap; gap: 10px; }
+  .hero-copy .ctas .btn { padding: .7rem 1.05rem; font-size: .93rem; white-space: nowrap; }
+  /* The slider spans both text columns */
+  .hero-media { margin-top: 40px; }
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
   .narrow { max-width: 30ch; }
   .alt { background: var(--paper-2); }
@@ -93,6 +96,7 @@ const services = [
   .person span:last-child { opacity: .7; font-size: .9rem; }
   .av { width: 56px; height: 56px; border-radius: 50%; background: var(--brick); display: grid; place-items: center; font-family: var(--serif); font-size: 1.2rem; margin-bottom: 10px; }
   @media (max-width: 900px) { .hero-grid, .four { grid-template-columns: 1fr 1fr; } .hero-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .hero { padding-top: 32px; } .hero-media { padding: 0 8px; margin-top: 28px; } }
+  @media (max-width: 900px) { .hero-copy { padding-top: 0; } .hero-copy .ctas { flex-wrap: wrap; } }
+  @media (max-width: 640px) { .hero { padding-top: 32px; } .hero-media { margin-top: 28px; } }
   @media (max-width: 560px) { .four { grid-template-columns: 1fr; } }
 </style>
