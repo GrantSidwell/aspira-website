@@ -21,6 +21,8 @@ const services = [
         <p class="lede">Aspira inspects, diagnoses and plans the future of buildings with character. Our current commission: the {site.project.name} on {site.project.location}.</p>
         <p class="ctas"><a class="btn" href="/model">Explore the building in 3D</a> <a class="btn ghost" href="/model?view=proposed">See our proposals</a> <a class="btn ghost" href="/project">Read the report</a></p>
       </div>
+    </div>
+    <div class="wrap hero-media">
       <BeforeAfter
         before="/images/hero/before.jpg"
         after="/images/hero/after.jpg"
@@ -70,8 +72,13 @@ const services = [
   </section>
 </Base>
 <style>
-  .hero { padding: 56px 0 72px; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
+  .hero { padding: 48px 0 72px; }
+  .hero-grid { display: block; }
+  .hero-grid h1 { margin-bottom: 0; font-size: clamp(2.2rem, 4.6vw, 3.8rem); max-width: 22ch; }
+  .hero-grid .lede { margin: 18px 0 0; max-width: 62ch; }
+  .hero-grid .ctas { margin: 26px 0 0; gap: 10px; }
+  /* The slider spans both text columns */
+  .hero-media { margin-top: 40px; }
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
   .narrow { max-width: 30ch; }
   .alt { background: var(--paper-2); }
@@ -84,5 +91,6 @@ const services = [
   .person span:last-child { opacity: .7; font-size: .9rem; }
   .av { width: 56px; height: 56px; border-radius: 50%; background: var(--brick); display: grid; place-items: center; font-family: var(--serif); font-size: 1.2rem; margin-bottom: 10px; }
   @media (max-width: 900px) { .hero-grid, .four { grid-template-columns: 1fr 1fr; } .hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .hero { padding-top: 32px; } .hero-media { margin-top: 28px; } }
   @media (max-width: 560px) { .four { grid-template-columns: 1fr; } }
 </style>
