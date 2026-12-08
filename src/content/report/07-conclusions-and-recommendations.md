@@ -6,4 +6,14 @@ lead: matthew
 status: placeholder
 ---
 
-*Placeholder: conclusions, recommendation and references (Harvard).*
+## Our recommendation
+
+**Retain, rehabilitate and reconnect the Drum.**
+
+1. Confirm structural stability and retain viable fabric.
+2. Restore secure, step-free access, separated from parking.
+3. Reduce carbon and explore revenue for maintenance.
+
+*From Alex Robins's presentation slides.*
+
+*Placeholder: conclusions and references (Harvard).*
