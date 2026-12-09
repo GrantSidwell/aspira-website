@@ -31,6 +31,18 @@ const services = [
         note="Drag or swipe across to compare. Left: Google Street View. Right: AI-assisted concept image, not to scale."
       />
     </div>
+    <div class="wrap hero-media second">
+      <BeforeAfter
+        before="/images/entrance/before.jpg"
+        after="/images/entrance/after.jpg"
+        width={1344}
+        height={756}
+        eager={false}
+        beforeAlt="The subway entrance building today: the roller shutter, walls and windows covered in graffiti, under the Cattle Market Car Park sign."
+        afterAlt="Concept of the same entrance after our proposals: the shutter gone, an open lift and lit stair down to the subway, clean brickwork and a green sign to the community repair centre, leisure centre, café and library."
+        note="The subway entrance. Both views are AI-assisted concept images, not to scale."
+      />
+    </div>
   </section>
 
   <section class="section">
@@ -89,6 +101,7 @@ const services = [
   .hero-grid .ctas { margin: 26px 0 0; gap: 10px; }
   /* The slider spans both text columns */
   .hero-media { margin-top: 40px; }
+  .hero-media.second { margin-top: 48px; }
   .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
   .narrow { max-width: 30ch; }
   .vision { max-width: 24ch; }

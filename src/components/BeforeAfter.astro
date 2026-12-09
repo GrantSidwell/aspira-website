@@ -10,14 +10,19 @@ interface Props {
   afterLabel?: string;
   start?: number; // starting divider position, 0-100
   note?: string;
+  width?: number; // intrinsic image size, sets the frame's aspect ratio
+  height?: number;
+  eager?: boolean; // true for the first slider on the page, false loads lazily
 }
-const { before, after, beforeAlt, afterAlt, beforeLabel = 'Today', afterLabel = 'Our proposal', start = 50, note } = Astro.props;
+const { before, after, beforeAlt, afterAlt, beforeLabel = 'Today', afterLabel = 'Our proposal', start = 50, note, width = 1312, height = 680, eager = true } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+const priority = eager ? 'high' : 'auto';
 ---
 <figure class="ba">
-  <div class="ba-frame" style={`--pos:${start}%`} data-ba>
-    <img class="ba-img" src={after} alt={afterAlt} width="1312" height="680" fetchpriority="high" draggable="false" />
+  <div class="ba-frame" style={`--pos:${start}%;aspect-ratio:${width} / ${height}`} data-ba>
+    <img class="ba-img" src={after} alt={afterAlt} width={width} height={height} loading={loading} fetchpriority={priority} draggable="false" />
     <div class="ba-before" aria-hidden="false">
-      <img class="ba-img" src={before} alt={beforeAlt} width="1312" height="680" fetchpriority="high" draggable="false" />
+      <img class="ba-img" src={before} alt={beforeAlt} width={width} height={height} loading={loading} fetchpriority={priority} draggable="false" />
     </div>
     <span class="ba-tag left">{beforeLabel}</span>
     <span class="ba-tag right">{afterLabel}</span>
@@ -61,7 +66,7 @@ const { before, after, beforeAlt, afterAlt, beforeLabel = 'Today', afterLabel = 
 <style>
   .ba { margin: 0; }
   .ba-frame {
-    position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 1312 / 680;
+    position: relative; overflow: hidden; border-radius: 16px;
     background: var(--paper-2); cursor: ew-resize; user-select: none; -webkit-user-select: none;
     touch-action: pan-y; /* horizontal swipes move the slider, vertical ones still scroll the page */
     box-shadow: 0 18px 40px -24px rgba(22, 32, 27, .55);
