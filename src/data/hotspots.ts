@@ -127,11 +127,21 @@ export const proposedHotspots: Hotspot[] = [
   {
     id: 'canopy',
     label: 'Café canopy and seating',
-    note: 'A tensile fabric canopy on four steel masts shelters picnic benches, bistro tables and timber planters in the courtyard between the wing and the south building. It is a temporary, lightweight structure, so it avoids carbon-heavy construction and can be taken down or moved. Switch the roofs off to see the seating underneath.',
-    position: '1.05 2.9 22.15',
+    note: 'Two tensile fabric sails on steel masts wrap the café end of the wing in an L, sheltering picnic benches, bistro tables and timber planters along the wing and in the courtyard by the south building. It is a temporary, lightweight structure, so it avoids carbon-heavy construction and can be taken down or moved. Switch the roofs off to see the seating underneath.',
+    position: '1.1 2.85 21.4',
     normal: '0 1 0',
     level: 'Ground floor',
     section: '05-sustainability-and-carbon',
+    kind: 'proposed',
+  },
+  {
+    id: 'ramp',
+    label: 'Accessible ramp to the café',
+    note: 'A new gently sloping ramp, with handrails on both sides, gives step-free access to the café door on the east side of the wing.',
+    position: '-0.55 0.07 17.2',
+    normal: '0 1 0',
+    level: 'Ground floor',
+    section: '04-rehabilitation-and-adaptation',
     kind: 'proposed',
   },
   {

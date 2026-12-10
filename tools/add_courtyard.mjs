@@ -8,7 +8,8 @@
 // (after tools/prepare_revit_glb.mjs).
 //
 // Positions are glTF metres, same axes as src/data/hotspots.ts (x east, y up, z south).
-// The courtyard sits between the end of the wing (z 19) and the south building (z 25),
+// The courtyard is an L round the café end of the wing: along its east wall past the
+// accessible ramp, then between the wing end (z 19) and the south building (z 24),
 // east of the raised beds (x < -2.1) and west of the cycle racks (x > 4.2).
 // The canopy uses the "Canopy" material, which the Roofs on/off button hides.
 import { NodeIO } from '@gltf-transform/core';
@@ -65,45 +66,46 @@ function cylinder(m, cx, cz, r, y0, y1, seg = 10) {
   }
 }
 
-// Paving pad under the courtyard.
-const X0 = -1.9, X1 = 4.0, Z0 = 19.6, Z1 = 24.7;
-box(M.paving, X0, 0, Z0, X1, 0.03, Z1);
+// Paving: an L wrapping the café end of the wing. North leg runs along the wing's east
+// wall past the accessible ramp (ramp x -0.94..-0.18, z 16.7..17.7); south leg sits between
+// the wing end (z 19.06) and the south building (north wall z 24.0).
+box(M.paving, -1.9, 0, 19.2, 4.0, 0.03, 23.7);
+box(M.paving, -0.8, 0, 15.0, 4.0, 0.03, 19.2);
 
-// Tensile canopy: four masts, a twisted (hypar) sail with two high and two low corners,
-// and edges that curve inwards like a real tensioned sail.
-const masts = [
-  { x: -1.6, z: 19.9, h: 3.4 },
-  { x: 3.7, z: 19.9, h: 2.5 },
-  { x: 3.7, z: 24.4, h: 3.4 },
-  { x: -1.6, z: 24.4, h: 2.5 },
-];
-for (const m of masts) {
-  cylinder(M.steel, m.x, m.z, 0.06, 0.03, m.h + 0.15, 10);
-  cylinder(M.steel, m.x, m.z, 0.18, 0.03, 0.06, 10); // base plate
-}
-const [A, B, C, D] = masts.map((m) => [m.x, m.h, m.z]);
-const N = 16, SAG = 0.35;
-const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-// Coons patch between four edges that each bow inwards (towards the sail centre) by SAG.
-const centre = [(A[0] + C[0]) / 2, 0, (A[2] + C[2]) / 2];
-const edge = (p, q) => (t) => {
-  const e = lerp(p, q, t);
-  const dir = norm([centre[0] - e[0], 0, centre[2] - e[2]]);
-  const k = SAG * Math.sin(Math.PI * t);
-  return [e[0] + dir[0] * k, e[1] - 0.05 * Math.sin(Math.PI * t), e[2] + dir[2] * k];
-};
-const E0 = edge(A, B), E1 = edge(D, C), F0 = edge(A, D), F1 = edge(B, C);
-const sail = [];
-for (let i = 0; i <= N; i++) {
-  sail.push([]);
-  for (let j = 0; j <= N; j++) {
-    const u = i / N, v = j / N;
-    const ruled = [0, 1, 2].map((k) => (1 - v) * E0(u)[k] + v * E1(u)[k] + (1 - u) * F0(v)[k] + u * F1(v)[k]
-      - ((1 - u) * (1 - v) * A[k] + u * (1 - v) * B[k] + (1 - u) * v * D[k] + u * v * C[k]));
-    sail[i].push(ruled);
+// Tensile canopy: two twisted (hypar) sails sharing the corner mast, each with edges
+// that curve inwards like a real tensioned sail. A corner with mast: false is fixed to
+// the wing wall under the eaves instead of a mast.
+function sailPanel(corners, N = 16, SAG = 0.32) {
+  for (const c of corners) if (c.mast !== false) {
+    cylinder(M.steel, c.x, c.z, 0.06, 0.03, c.h + 0.15, 10);
+    cylinder(M.steel, c.x, c.z, 0.18, 0.03, 0.06, 10); // base plate
   }
+  const [A, B, C, D] = corners.map((c) => [c.x, c.h, c.z]);
+  const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const centre = [(A[0] + B[0] + C[0] + D[0]) / 4, 0, (A[2] + B[2] + C[2] + D[2]) / 4];
+  const edge = (p, q) => (t) => {
+    const e = lerp(p, q, t);
+    const dir = norm([centre[0] - e[0], 0, centre[2] - e[2]]);
+    const k = SAG * Math.sin(Math.PI * t);
+    return [e[0] + dir[0] * k, e[1] - 0.05 * Math.sin(Math.PI * t), e[2] + dir[2] * k];
+  };
+  const E0 = edge(A, B), E1 = edge(D, C), F0 = edge(A, D), F1 = edge(B, C);
+  const g = [];
+  for (let i = 0; i <= N; i++) {
+    g.push([]);
+    for (let j = 0; j <= N; j++) {
+      const u = i / N, v = j / N;
+      g[i].push([0, 1, 2].map((k) => (1 - v) * E0(u)[k] + v * E1(u)[k] + (1 - u) * F0(v)[k] + u * F1(v)[k]
+        - ((1 - u) * (1 - v) * A[k] + u * (1 - v) * B[k] + (1 - u) * v * D[k] + u * v * C[k])));
+    }
+  }
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) quad(M.canopy, g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]);
 }
-for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) quad(M.canopy, sail[i][j], sail[i + 1][j], sail[i + 1][j + 1], sail[i][j + 1]);
+const corner = { x: 3.8, z: 19.3, h: 2.5 }; // shared mast at the outside corner of the L
+// South leg, between the wing end and the south building (kept 0.6 m clear of its wall).
+sailPanel([{ x: -1.6, z: 19.5, h: 3.3 }, corner, { x: 3.8, z: 23.4, h: 3.4 }, { x: -1.6, z: 23.4, h: 2.5 }]);
+// North leg, along the wing's east wall and just past the ramp.
+sailPanel([{ x: -0.5, z: 18.8, h: 2.5, mast: false }, { x: -0.4, z: 15.2, h: 3.0 }, { x: 3.8, z: 15.2, h: 3.4 }, corner]);
 
 // Picnic benches (table and two benches), long side east-west.
 function picnic(cx, cz) {
@@ -114,9 +116,11 @@ function picnic(cx, cz) {
     for (const e of [-1, 1]) box(M.timber, cx + e * (L / 2 - 0.25) - 0.04, 0.03, cz + s * 0.62 - 0.04, cx + e * (L / 2 - 0.25) + 0.04, 0.72, cz + s * 0.62 + 0.04);
   }
 }
-picnic(0.1, 21.1);
-picnic(2.4, 21.1);
-picnic(1.2, 23.3);
+picnic(0.1, 21.0);
+picnic(2.4, 21.0);
+picnic(1.3, 22.9);
+picnic(2.3, 16.3);
+picnic(2.3, 18.2);
 
 // Bistro tables with two chairs each.
 function bistro(cx, cz) {
@@ -129,16 +133,17 @@ function bistro(cx, cz) {
     for (const [dx, dz] of [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]]) box(M.steel, x + dx - 0.015, 0.03, cz + dz - 0.015, x + dx + 0.015, 0.44, cz + dz + 0.015);
   }
 }
-bistro(-0.6, 23.95);
-bistro(3.2, 23.4);
+bistro(-0.55, 22.9);
+bistro(0.75, 15.75); // north of the ramp, leaving the ramp landing clear
 
-// Timber planters with planting, along the street (west) edge and the north edge.
+// Timber planters with planting: street (west) edge of the south leg, east edge of the north leg.
 function planter(cx, cz, w = 0.7) {
   box(M.timber, cx - w / 2, 0.03, cz - w / 2, cx + w / 2, 0.45, cz + w / 2);
   box(M.plants, cx - w / 2 + 0.06, 0.45, cz - w / 2 + 0.06, cx + w / 2 - 0.06, 0.8, cz + w / 2 - 0.06);
 }
-for (const z of [20.6, 21.8, 23.0]) planter(-1.55, z);
-for (const x of [1.3]) planter(x, 19.95);
+for (const z of [20.4, 21.6]) planter(-1.55, z);
+for (const z of [17.25]) planter(3.55, z);
+planter(2.3, 15.4);
 
 // Write one primitive per material under a single "Courtyard" node.
 const mesh = doc.createMesh('Courtyard');
