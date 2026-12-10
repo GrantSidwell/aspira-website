@@ -56,7 +56,7 @@ export const proposedHotspots: Hotspot[] = [
   {
     id: 'cafe',
     label: 'Café with awning',
-    note: 'The end of the office wing becomes a small café, with a walk-up serving hatch under a new awning facing the street.',
+    note: 'The end of the office wing becomes a small café, with a walk-up serving hatch under a new awning facing the street. The café seating sits under a temporary structure, which avoids carbon-heavy construction.',
     position: '-5.4 2.45 17.1',
     normal: '-0.3 0.95 0',
     level: 'Ground floor',
@@ -66,11 +66,11 @@ export const proposedHotspots: Hotspot[] = [
   {
     id: 'cycles',
     label: 'Cycle storage',
-    note: 'New cycle parking at street level, with wheel channels on the stair so bikes can be pushed up and down.',
+    note: 'Secure cycle parking at street level, with wheel channels on the stair so bikes can be pushed up and down. It promotes green travel, in line with Kingston Council\'s sustainable travel policy.',
     position: '5.8 1.25 23.2',
     normal: '0 1 0',
     level: 'Ground floor',
-    section: '04-rehabilitation-and-adaptation',
+    section: '05-sustainability-and-carbon',
     kind: 'proposed',
   },
   {
@@ -94,6 +94,16 @@ export const proposedHotspots: Hotspot[] = [
     kind: 'proposed',
   },
   {
+    id: 'straw',
+    label: 'Straw insulation panels',
+    note: 'Compressed straw boards line the walls and ceiling. They cut heat loss, block traffic noise from the subway and soak up echo in the busking area, so live music sounds clearer. Because the straw stores carbon as it grows, a UK straw wall comes out at about −75 kgCO₂e per m², or −7.5 tCO₂e for an indicative 100 m² of wall.',
+    position: '0.8 -5.98 -0.6',
+    normal: '0 1 0',
+    level: 'Basement',
+    section: '05-sustainability-and-carbon',
+    kind: 'proposed',
+  },
+  {
     id: 'staff',
     label: 'Staff storage and changing',
     note: 'Back-of-house storage and a changing area for café and retail staff.',
@@ -105,8 +115,8 @@ export const proposedHotspots: Hotspot[] = [
   },
   {
     id: 'solar',
-    label: 'Solar panels',
-    note: 'A row of photovoltaic panels on the south-facing roof slope of the south building.',
+    label: 'Solar panels (Flextron CIGS)',
+    note: '15 lightweight, peel-and-stick thin-film modules (360 W each) cover the 40.25 m² roof of the south building, with no racking or roof penetrations. The 5.4 kWp system should generate about 4,860 kWh a year, saving about £1,215 and 1.0 tCO₂e a year. Estimated cost about £5,400, so simple payback is about 4.4 years.',
     position: '3.5 4.5 28.2',
     normal: '0 0.85 0.53',
     level: 'Roof',
@@ -116,12 +126,12 @@ export const proposedHotspots: Hotspot[] = [
   },
   {
     id: 'beds',
-    label: 'Raised beds reinstated',
-    note: 'The low brick raised planting beds by the café end of the wing are brought back into use.',
+    label: 'Bio-gardens in the raised beds',
+    note: 'The low brick raised beds by the café end of the wing are replanted as bio-gardens that encourage bees, insects and birds, supporting local biodiversity.',
     position: '-3.7 0.75 20.1',
     normal: '0 1 0',
     level: 'Ground floor',
-    section: '04-rehabilitation-and-adaptation',
+    section: '05-sustainability-and-carbon',
     kind: 'proposed',
   },
   {
