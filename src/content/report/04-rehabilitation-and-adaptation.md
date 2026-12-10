@@ -4,10 +4,26 @@ title: Rehabilitation and adaptation
 summary: The options we appraised, the interventions we propose, and how they protect the building's heritage value.
 lead: matthew
 support: grant
-status: placeholder
+status: draft
 ---
 
-*Placeholder: options appraisal, proposed interventions, proposed plans, elevations and perspectives.*
+## Project aim
+
+To welcome the community back to this part of Kingston, acknowledging the past while working with future area plans. The existing building structure is retained and improved, not replaced.
+
+## Our approach
+
+**Retain the structure.** Keeping the existing building preserves its character and avoids the carbon cost of rebuilding, while improvements and repairs are made internally and externally.
+
+**Design out anti-social behaviour.** Anti-social behaviour led to the underpass closing. Controlled opening hours, alongside brighter, sensor-controlled lighting, help to minimise it.
+
+**Acknowledge the past.** We recognise the building's history as part of its renewal, and retain its artistic features, such as the cattle mosaic and the Icarus sculpture.
+
+**Work with future area plans.** The rejuvenated building is shaped to fit plans for the wider Kingston area, including the refurbished Kingfisher Leisure Centre.
+
+*From Matthew Wheeler's presentation slides.*
+
+*Placeholder: options appraisal.*
 
 ## Proposed drawings
 
