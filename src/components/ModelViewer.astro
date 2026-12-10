@@ -62,7 +62,7 @@ const {
   // Roofs on/off: hides every part that uses the Roof material (roof slopes and gutters)
   // and the drum rooflight, so you can look down into the rooms. Uses model-viewer's
   // material API, so it works on any Revit export that went through tools/prepare_revit_glb.mjs.
-  const ROOF_MATERIALS = ['Roof', 'Rooflight', 'Solar panel'];
+  const ROOF_MATERIALS = ['Roof', 'Rooflight', 'Solar panel', 'Canopy'];
   const original = new WeakMap<object, { mode: string; cutoff: number; color: number[] }>();
   let roofsOff = new URLSearchParams(location.search).get('roofs') === 'off';
   const applyRoofs = (mv: any) => {

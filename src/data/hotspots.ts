@@ -125,6 +125,16 @@ export const proposedHotspots: Hotspot[] = [
     onRoof: true,
   },
   {
+    id: 'canopy',
+    label: 'Café canopy and seating',
+    note: 'A tensile fabric canopy on four steel masts shelters picnic benches, bistro tables and timber planters in the courtyard between the wing and the south building. It is a temporary, lightweight structure, so it avoids carbon-heavy construction and can be taken down or moved. Switch the roofs off to see the seating underneath.',
+    position: '1.05 2.9 22.15',
+    normal: '0 1 0',
+    level: 'Ground floor',
+    section: '05-sustainability-and-carbon',
+    kind: 'proposed',
+  },
+  {
     id: 'beds',
     label: 'Bio-gardens in the raised beds',
     note: 'The low brick raised beds by the café end of the wing are replanted as bio-gardens that encourage bees, insects and birds, supporting local biodiversity.',
