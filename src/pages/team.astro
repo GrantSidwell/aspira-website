@@ -11,7 +11,7 @@ import { team } from '../data/team';
       <div class="grid people">
         {team.map((m) => (
           <article class="card" id={m.id}>
-            {m.photo ? <img src={m.photo} alt={m.name} class="ph" /> : <div class="ph ini">{m.name.split(' ').map((p) => p[0]).join('')}</div>}
+            {m.photo ? <img src={m.photo} alt={m.name} class="ph" width="200" height="200" loading="lazy" /> : <div class="ph ini">{m.name.split(' ').map((p) => p[0]).join('')}</div>}
             <h2>{m.name}</h2>
             <p class="role">{m.role}</p>
             {m.nickname && <p class="nick">a.k.a. {m.nickname}</p>}
@@ -26,7 +26,7 @@ import { team } from '../data/team';
 </Base>
 <style>
   .people { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
-  .ph { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
+  .ph { width: 200px; max-width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center; border-radius: 22px; margin-bottom: 20px; display: block; }
   .ini { display: grid; place-items: center; background: var(--green); color: #fff; font-family: var(--serif); font-size: 3rem; }
   .card h2 { font-size: 1.6rem; margin: 0; }
   .role { color: var(--brick); font-weight: 600; margin: .3rem 0 .2rem; }
