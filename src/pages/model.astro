@@ -29,8 +29,9 @@ import { hotspots, proposedHotspots } from '../data/hotspots';
     <div class="wrap">
       <div data-panel="existing">
         <p class="muted small">The building as it stands today, modelled in Revit from site measurements.</p>
-        <h2>Findings on the model</h2>
-        <ul class="list">{hotspots.map((h) => <li><strong>{h.label}.</strong> {h.note}</li>)}</ul>
+        <h2>Defects found on inspection</h2>
+        <p class="muted small">From Hassan Sharif's external condition survey. Marker colours follow the RICS condition ratings: <span class="cr cr3">3</span> urgent, <span class="cr cr2">2</span> repair, not urgent, <span class="cr cr1">1</span> no repair needed now. Full findings and photos are in <a href="/project/02-inspection-and-pathology">section 2</a>.</p>
+        <ul class="list">{hotspots.map((h) => <li><strong>{h.label}</strong> {h.rating && <span class={`cr cr${h.rating}`}>CR{h.rating}</span>} {h.note}</li>)}</ul>
       </div>
       <div data-panel="proposed" hidden>
         <p class="muted small">Our proposed scheme, modelled in Revit. The basement rooms sit below the subway floor: zoom in and look up from underneath, or use the markers.</p>
