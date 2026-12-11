@@ -13,7 +13,7 @@ export type Member = {
 export const team: Member[] = [
   {
     id: 'alex',
-    name: 'Alex Robbins',
+    name: 'Alex Robins',
     role: 'Managing Director',
     nickname: 'The Gaffer',
     focus: 'Leads: client brief and context (section 1), legal and regulatory, corporate video',

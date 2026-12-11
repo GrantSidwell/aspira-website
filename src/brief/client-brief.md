@@ -1,6 +1,6 @@
 **From:** Development Director, Y Song and Associates
 
-**To:** Alex Robbins, Managing Director, Aspira Preservation and Development Limited
+**To:** Alex Robins, Managing Director, Aspira Preservation and Development Limited
 
 **Subject:** Appointment to appraise and rehabilitate the Cattle Market drum entrance building and pedestrian subway, Wheatfield Way, Kingston upon Thames
 
@@ -22,7 +22,7 @@ The points from the Council's disposal report that shape this commission are:
 - **More people on foot.** The site has a PTAL of 5 to 6a and is a 320 m walk from Kingston station. The Council expects the disposal to cut car use and encourage walking and public transport, so pedestrian routes from the site carry more weight than before.
 - **Neighbours.** The new Leisure Centre next door got planning permission in February 2025. The scheme must keep 150 public car parking spaces to serve it. A TfL bus terminus is next to the site, and TfL owns part of the land over the basements.
 - **Connectivity.** At pre-application (5 December 2023), the planning authority asked for better links, including a new north–south route between the Museum, Library, Leisure Centre and the town centre.
-- **Heritage and townscape.** Any scheme must respect the wider conservation area, which includes the Grade II listed library and museum building.
+- **Heritage and townscape.** Any scheme must respect the setting of the nearby Fairfield/Knights Park Conservation Area and the Grade II listed library and museum building.
 - **Design review and timing.** Our scheme goes through pre-application and a Design Review Panel. The Council expects a planning application within two years of Heads of Terms (April 2025), so by about April 2027.
 - **Sustainability.** The scheme must meet the GLA's sustainability standards and support Theme 1 (Efficient Homes and Buildings) of the Council's Climate Action Plan.
 
@@ -47,7 +47,7 @@ Our goal is a route our residents and the public choose to use, day and night, f
 1. **Safe and secure.** Well lit, with clear sightlines, good natural surveillance and no hidden corners, so the antisocial behaviour that closed the car park basements does not move here.
 2. **Accessible to everyone.** Step-free through working lifts that serve both the subway and the 150 retained car park spaces, with a stair that is as safe and easy to use as the existing structure allows.
 3. **Sound and weathertight.** Defects found, causes diagnosed and repaired properly, not patched.
-4. **Respectful of their character.** The drum, its lantern and its roofline are a recognisable landmark on Wheatfield Way. The drum is not listed, but it was built with the car park in 1985 and sits within the Fairfield Conservation Area. We want its character kept and enhanced in a way that suits the conservation area.
+4. **Respectful of their character.** The drum, its lantern and its roofline are a recognisable landmark on Wheatfield Way. The drum is not listed and sits just outside the Fairfield/Knights Park Conservation Area, but it was built with the car park in 1985 and is close to the conservation area and nearby listed buildings. We want its character kept and enhanced in a way that respects their setting.
 5. **Low carbon and cheap to run.** Lower energy use and embodied carbon, and resilience to heavier rainfall and overheating, in line with the GLA and Council standards in section 2.
 6. **Useful.** The small office should come back into active use that puts people on the route. We have not decided what that use should be. Part of your commission is to suggest how best to use the space.
 7. **Maintainable.** We will own and maintain the structures once the works are complete, so we need a realistic maintenance regime we can budget for.
@@ -64,7 +64,7 @@ We need one report that tells us what is wrong, what to do about it, in what ord
 | 4. Rehabilitation and adaptation | Why intervention is needed, the options you considered, and your recommended interventions, tied to the defects and our objectives. Proposed plans, elevations and perspectives showing changes to layout, fabric, access and fit-out. |
 | 5. Sustainability and carbon | Three solutions for energy efficiency, climate resilience and carbon reduction, including any renewable or low-carbon technology that suits the buildings. Compare short-term benefits with long-term implications. |
 | 6. Schedule of works | A prioritised schedule: immediate (make safe), short term and long term repair, maintenance and rehabilitation. |
-| 7. Legal and regulatory | What consents and compliance we face: planning, works in the Fairfield Conservation Area, Building Regulations (access, fire, safety) and environmental matters. Highways and TfL consents for the subway if relevant. |
+| 7. Legal and regulatory | What consents and compliance we face: planning, the setting of the nearby Fairfield/Knights Park Conservation Area and listed buildings, Building Regulations (access, fire, safety) and environmental matters. Highways and TfL consents for the subway if relevant. |
 | 8. Conclusions and recommendations | A clear, evidence-based recommendation we can take to our board and the Design Review Panel. |
 
 We also want an executive summary at the front, and the schedule of condition, defect table and drawings in appendices. A 3D model we and the Council can explore would be welcome.
