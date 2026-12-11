@@ -33,10 +33,11 @@ const {
     environment-image="neutral"
   >
     {showHotspots && hotspots.map((h) => (
-      <button class:list={['hotspot', h.kind]} data-on-roof={h.onRoof ? '' : undefined} data-slot={`hotspot-${h.id}`} data-position={h.position} data-normal={h.normal} aria-label={h.label}>
+      <button class:list={['hotspot', h.kind, h.rating && `cr-${h.rating}`]} data-on-roof={h.onRoof ? '' : undefined} data-slot={`hotspot-${h.id}`} data-position={h.position} data-normal={h.normal} aria-label={h.label}>
         <span class="dot"></span>
         <span class="hs-card">
           <strong>{h.label}</strong>
+          {h.rating && <span class={`cr cr${h.rating} hs-cr`}>Condition rating {h.rating}</span>}
           <span>{h.note}</span>
           {h.level && <em class="hs-level">{h.level}</em>}
           {h.section && <a href={`/project/${h.section}`}>Read in the report</a>}
@@ -124,6 +125,11 @@ const {
   .hotspot .hs-card { display: none; position: absolute; left: 30px; top: -10px; width: 240px; text-align: left; background: #fff; color: var(--ink); border-radius: 10px; padding: 12px 14px; font-size: .85rem; line-height: 1.45; box-shadow: 0 8px 30px rgba(0,0,0,.18); }
   .hotspot .hs-card strong { display: block; font-family: var(--serif); font-size: 1rem; margin-bottom: 4px; }
   .hotspot.proposed .dot { background: var(--green-2); }
+  .hotspot.cr-3 .dot { background: #b3261e; }
+  .hotspot.cr-2 .dot { background: #c77700; }
+  .hotspot.cr-1 .dot { background: #2e7d32; }
+  .hotspot .hs-cr { margin: 0 0 6px; }
+  .hotspot .hs-cr + span { display: block; }
   .hotspot .hs-level { display: block; font-style: normal; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brick); margin-top: 6px; }
   .hotspot .hs-card a { display: inline-block; margin-top: 6px; }
   .hotspot:hover .hs-card, .hotspot:focus .hs-card, .hotspot:focus-within .hs-card { display: block; }
