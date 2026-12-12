@@ -25,6 +25,7 @@ Our reading of the brief is that the client needs:
 - an assessment of the building's defects;
 - its rehabilitation;
 - a contribution to safer, step-free pedestrian connectivity;
+- a study of how the new homes above the car park and the Kingfisher Leisure Centre will increase pedestrian crossings of the A307, as part of the case for reopening the subway;
 - sustainable regeneration;
 - a potential social hub;
 - preservation of its architectural character;
