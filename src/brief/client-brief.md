@@ -67,6 +67,17 @@ We need one report that tells us what is wrong, what to do about it, in what ord
 | 7. Legal and regulatory | What consents and compliance we face: planning, the setting of the nearby Fairfield/Knights Park Conservation Area and listed buildings, Building Regulations (access, fire, safety) and environmental matters. Highways and TfL consents for the subway if relevant. |
 | 8. Conclusions and recommendations | A clear, evidence-based recommendation we can take to our board and the Design Review Panel. |
 
+### Pedestrian impact study
+
+As part of the commission, we need Aspira to study the impact our residential block, built above the existing car park site, will have on pedestrian movement across Wheatfield Way (A307). Our new residents will add to the number of people crossing the A307 into Kingston town centre, and the new Kingfisher Leisure Centre next door will bring more visitors on foot. We anticipate that provision will need to be made to reduce the number of pedestrians crossing the A307 at street level.
+
+The study should:
+
+- estimate how many more people are likely to cross the A307 between the site and the town centre once the homes and the Leisure Centre are open, and when;
+- describe the existing at-grade crossings and the risks and delays they carry for pedestrians and traffic;
+- set out how a reopened subway would take pedestrians off the carriageway, and what it needs to offer for people to choose it over crossing at street level; and
+- feed into section 1 (context) and section 4 (rehabilitation), forming part of the case for reopening the subway.
+
 We also want an executive summary at the front, and the schedule of condition, defect table and drawings in appendices. A 3D model we and the Council can explore would be welcome.
 
 ## 6. Deliverables, programme and constraints
