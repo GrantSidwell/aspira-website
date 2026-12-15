@@ -232,6 +232,17 @@ export const proposedHotspots: Hotspot[] = [
     onRoof: true,
   },
   {
+    id: 'drum-solar',
+    label: 'Solar panels on the drum roof',
+    note: '13 solar panels sit on the southern half of the drum\'s conical roof, set around the central lantern so they face the sun for most of the day. The roof is pitched at 20°, and its south half gives about 36.7 m² on plan, or 39 m² measured on the slope, before edge setbacks and layout losses.',
+    position: '0.3 3.86 2.5',
+    normal: '0.15 0.94 0.31',
+    level: 'Roof',
+    section: '05-sustainability-and-carbon',
+    kind: 'proposed',
+    onRoof: true,
+  },
+  {
     id: 'canopy',
     label: 'Café canopy and seating',
     note: 'Two tensile fabric sails on steel masts wrap the café end of the wing in an L, sheltering picnic benches, bistro tables and timber planters along the wing and in the courtyard by the south building. It is a temporary, lightweight structure, so it avoids carbon-heavy construction and can be taken down or moved. Switch the roofs off to see the seating underneath.',
