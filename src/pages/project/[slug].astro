@@ -24,8 +24,12 @@ const support = byId(entry.data.support);
       </nav>
     </div>
   </article>
+  <a class="back-menu" href="/project" aria-label="Back to the project menu">← Back to project menu</a>
 </Base>
 <style>
   .prose { margin-top: 40px; }
   .pn { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .back-menu { position: fixed; right: 24px; bottom: 24px; z-index: 50; padding: .6rem 1rem; border-radius: 999px; background: var(--green); color: #fff; text-decoration: none; font-size: .9rem; font-weight: 500; box-shadow: 0 6px 18px rgba(22,32,27,.25); }
+  .back-menu:hover, .back-menu:focus-visible { background: var(--brick); color: #fff; }
+  @media (max-width: 640px) { .back-menu { right: 16px; bottom: 16px; font-size: .85rem; padding: .55rem .9rem; } }
 </style>
