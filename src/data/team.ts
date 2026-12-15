@@ -5,7 +5,7 @@ export type Member = {
   role: string;
   nickname?: string;
   focus: string;
-  bio: string;
+  bio?: string;
   photo?: string;
   linkedin?: string;
 };
@@ -16,8 +16,7 @@ export const team: Member[] = [
     name: 'Alex Robins',
     role: 'CEO',
     nickname: 'The Gaffer',
-    focus: 'Presents: corporate profile, video and team; client brief and building context; programme, compliance and recommendation',
-    bio: 'Short professional bio (40 to 60 words).',
+    focus: 'Leads: client brief and context (section 1), legal and regulatory, corporate video',
     photo: '/team/alex.jpg',
   },
   {
@@ -25,8 +24,7 @@ export const team: Member[] = [
     name: 'Hassan Sharif',
     role: 'Chief Building Surveyor',
     nickname: 'The Damp Whisperer',
-    focus: 'Presents: inspection and pathology evidence; schedule of works',
-    bio: 'Short professional bio (40 to 60 words).',
+    focus: 'Leads: inspection and pathology (section 2), work schedule (section 6)',
     photo: '/team/hassan.jpg',
   },
   {
@@ -34,8 +32,7 @@ export const team: Member[] = [
     name: 'Matthew Wheeler',
     role: 'Principal Conservation & Sustainability Consultant',
     nickname: 'The Renewal Doctor',
-    focus: 'Presents: rehabilitation strategy and specification; sustainability and carbon reduction',
-    bio: 'Short professional bio (40 to 60 words).',
+    focus: 'Leads: rehabilitation (section 4), sustainability and carbon (section 5), conclusions',
     photo: '/team/matthew.jpg',
   },
   {
@@ -43,8 +40,7 @@ export const team: Member[] = [
     name: 'Grant Sidwell',
     role: 'Head of Design & Visualisation',
     nickname: 'The Colouring-In Department',
-    focus: 'Presents: design proposal, existing and proposed; 3D model and visuals',
-    bio: 'Short professional bio (40 to 60 words): background, interests in building surveying, and what you bring to Aspira.',
+    focus: 'Leads: existing and proposed drawings (section 3), 3D model and visuals',
     photo: '/team/grant.jpg',
   },
 ];

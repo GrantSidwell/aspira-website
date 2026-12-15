@@ -15,7 +15,7 @@ import { team } from '../data/team';
             <h2>{m.name}</h2>
             <p class="role">{m.role}</p>
             {m.nickname && <p class="nick">a.k.a. {m.nickname}</p>}
-            <p class="muted">{m.bio}</p>
+            {m.bio && <p class="muted">{m.bio}</p>}
             <span class="tag">{m.focus}</span>
             {m.linkedin && <p><a href={m.linkedin}>LinkedIn</a></p>}
           </article>
