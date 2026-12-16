@@ -36,13 +36,13 @@ export const pastWork: PastProject[] = [
       sustainability: 'A "Living Lab" closed loop: food waste is digested into biogas and fertiliser that grows the next crop.',
     },
     hero: {
-      src: 'https://images.squarespace-cdn.com/content/v1/5f5f3054d641c054986c353d/67716ecc-3660-4ea4-b354-df4603d2232d/_LDL7270.jpg?format=1500w',
-      alt: 'Calthorpe Community Garden',
+      src: 'https://images.squarespace-cdn.com/content/v1/5f5f3054d641c054986c353d/abeeadcc-ee00-4cb8-9d6c-f9b1a9d3541c/21.05.26+9.JPG?format=1500w',
+      alt: 'Planting and paths in Calthorpe Community Garden',
     },
     gallery: [
-      { src: 'https://images.squarespace-cdn.com/content/v1/5f5f3054d641c054986c353d/abeeadcc-ee00-4cb8-9d6c-f9b1a9d3541c/21.05.26+9.JPG?format=1500w', alt: 'Calthorpe Community Garden' },
-      { src: 'https://images.squarespace-cdn.com/content/v1/5f5f3054d641c054986c353d/f3af6fec-196e-4b5c-a949-64310a285e55/IMG_0787.jpg?format=1000w', alt: 'Calthorpe Community Garden' },
-      { src: 'https://images.squarespace-cdn.com/content/v1/5f5f3054d641c054986c353d/24af2d7f-7bcf-48c9-8cd3-b1d20dd50965/Credit+Katrina+Campbell+%284%29.jpg?format=1000w', alt: 'Calthorpe Community Garden (photo: Katrina Campbell)' },
+      { src: 'https://images.squarespace-cdn.com/content/v1/5f5f3054d641c054986c353d/67716ecc-3660-4ea4-b354-df4603d2232d/_LDL7270.jpg?format=1500w', alt: 'The Calthorpe Community Garden entrance sign with flowers' },
+      { src: 'https://images.squarespace-cdn.com/content/v1/5f5f3054d641c054986c353d/f3af6fec-196e-4b5c-a949-64310a285e55/IMG_0787.jpg?format=1000w', alt: 'Flowers growing in the garden' },
+      { src: 'https://images.squarespace-cdn.com/content/v1/5f5f3054d641c054986c353d/24af2d7f-7bcf-48c9-8cd3-b1d20dd50965/Credit+Katrina+Campbell+%284%29.jpg?format=1000w', alt: 'A volunteer watering plants (photo: Katrina Campbell)' },
     ],
   },
   {
@@ -65,8 +65,8 @@ export const pastWork: PastProject[] = [
       alt: 'Outdoor seating beneath hanging lights at Peckham Arches',
     },
     gallery: [
-      { src: 'https://peckhamarches.com/images/peckham-arches-cocktails-music-events-1.jpg?_cchid=c188766fe0c9ffc1085e7d96a6c24f5b', alt: 'Peckham Arches at dusk: globe lights, ferns and green plant walls under a clear roof' },
-      { src: 'https://peckhamarches.com/images/peckham-arches-new-years-eve.jpg?_cchid=fa3f76b5e6034900933e5b3fdb636435', alt: 'Open-air social space beneath railway arches' },
+      { src: 'https://peckhamarches.com/images/peckham-arches-new-years-eve.jpg?_cchid=fa3f76b5e6034900933e5b3fdb636435', alt: 'The covered space at Peckham Arches lit by globe lights' },
+      { src: 'https://peckhamarches.com/images/peckham-arches-daytime.jpg?_cchid=7c7301f2f12a1b4f76078e97a3585849', alt: 'A crowd on the covered garden terrace' },
       { src: 'https://peckhamarches.com/uploads/peckham-arches-workshops-food-drink.jpg?_cchid=3be0e0b031b3f9397152fa28fb0da0ae', alt: 'A Sunday workshop at Peckham Arches' },
     ],
   },
@@ -86,13 +86,13 @@ export const pastWork: PastProject[] = [
       sustainability: 'Lightweight, demountable structures and locally sourced food.',
     },
     hero: {
-      src: 'https://www.rfsk.org.uk/hubfs/Yurt%20summer%20evenings%20%282%29.jpg',
-      alt: 'The Yurt Café on a summer evening',
+      src: 'https://www.rfsk.org.uk/hubfs/Yurt%20Cafe/IMG-20210611-WA0100.jpg',
+      alt: 'Outdoor seating under green gazebos at the Royal Foundation of St Katharine',
     },
     gallery: [
-      { src: 'https://www.rfsk.org.uk/hubfs/Yurt%20Cafe/2026%20fundraiser/Yurt%20caf%C3%A9%20rebuild.png', alt: 'The Yurt Café rebuild' },
-      { src: 'https://www.rfsk.org.uk/hubfs/Yurt%20Cafe/IMG-20210611-WA0100.jpg', alt: 'The Yurt Café' },
-      { src: 'https://www.rfsk.org.uk/hubfs/Untitled%20design%20%2819%29-1.jpg', alt: 'The Yurt Café' },
+      { src: 'https://www.rfsk.org.uk/hubfs/Yurt%20Cafe/2026%20fundraiser/Yurt%20caf%C3%A9%20rebuild.png', alt: 'Inside one of the new yurts' },
+      { src: 'https://www.rfsk.org.uk/hubfs/Yurt%20summer%20evenings%20%282%29.jpg', alt: 'A shared meal in the Yurt Café' },
+      { src: 'https://www.rfsk.org.uk/hubfs/Untitled%20design%20%2819%29-1.jpg', alt: 'A repair café session in the yurt' },
     ],
   },
 ];
