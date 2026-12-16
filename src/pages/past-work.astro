@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { pastWork } from '../data/pastWork';
+---
+<Base title="Past work" description="Precedent projects that shape Aspira's approach: rehabilitation, community reuse and sustainability.">
+  <section class="section intro">
+    <div class="wrap">
+      <p class="eyebrow">Past work</p>
+      <h1>Ex oblivione valor</h1>
+      <p class="lede">Forgotten sites, given back to their neighbourhoods. Three London projects that show what we mean by rehabilitation, community reuse and sustainability.</p>
+      <p class="pw-note" role="note"><strong>Please note:</strong> Aspira is a fictional consultancy created for an MSc student project. These are real projects by the organisations named below, shown as precedents for illustration. Aspira did not design, survey or deliver them. Photos are from each project's own website and are credited to them.</p>
+      <nav class="jump" aria-label="Projects on this page">
+        {pastWork.map((p) => <a href={`#${p.id}`}>{p.name}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {pastWork.map((p, i) => (
+    <section class={`project ${i % 2 ? 'alt' : ''}`} id={p.id}>
+      <div class="wrap">
+        <figure class="hero-img">
+          <a href={p.url} rel="noopener"><img src={p.hero.src} alt={p.hero.alt} loading={i === 0 ? 'eager' : 'lazy'} referrerpolicy="no-referrer" /></a>
+          <figcaption>Photo: {p.owner}, <a href={p.url} rel="noopener">{p.urlLabel}</a></figcaption>
+        </figure>
+        <div class="body">
+          <div class="head">
+            <p class="eyebrow">{String(i + 1).padStart(2, '0')} · {p.since}</p>
+            <h2>{p.name}</h2>
+            <p class="place">{p.place}</p>
+            <p>{p.summary}</p>
+            <p class="src">Project by <strong>{p.owner}</strong>. <a href={p.url} rel="noopener">Visit {p.urlLabel} →</a></p>
+          </div>
+          <ul class="themes">
+            <li><span class="tag">Rehabilitation</span>{p.themes.rehab}</li>
+            <li><span class="tag">Community reuse</span>{p.themes.community}</li>
+            <li><span class="tag">Sustainability</span>{p.themes.sustainability}</li>
+          </ul>
+        </div>
+        <div class="mosaic">
+          {p.gallery.map((g) => (
+            <figure>
+              <a href={p.url} rel="noopener"><img src={g.src} alt={g.alt} loading="lazy" referrerpolicy="no-referrer" /></a>
+            </figure>
+          ))}
+        </div>
+        <p class="credit">Photos: {p.owner} (<a href={p.url} rel="noopener">{p.urlLabel}</a>). Used for illustration only; not Aspira's work.</p>
+      </div>
+    </section>
+  ))}
+
+  <section class="section dark closing">
+    <div class="wrap">
+      <h2>What we take from them</h2>
+      <p>Each started with a place people had stopped valuing. Each found a use the neighbourhood wanted, and kept going by reusing what was already there. That is the approach we bring to the Cattle Market subway entrance.</p>
+      <p><a class="btn ghost light" href="/project">Read our report</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { padding-bottom: 40px; }
+  .intro h1 { font-style: italic; }
+  .pw-note { max-width: 70ch; margin: 1.6rem 0 0; padding: .9rem 1.1rem; background: #f6e3c6; border: 1px solid #e7c999; border-left: 4px solid var(--brick); border-radius: 8px; color: #5a3a12; font-size: .95rem; }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.6rem; }
+  .jump a { padding: .45rem .95rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-size: .9rem; }
+  .jump a:hover { border-color: var(--green); }
+
+  .project { padding: 56px 0 72px; border-top: 1px solid var(--line); }
+  .project.alt { background: var(--paper-2); }
+  .hero-img { margin: 0; }
+  .hero-img img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px; background: var(--paper-2); }
+  .hero-img figcaption, .credit { font-size: .8rem; color: var(--ink-soft); margin-top: .5rem; }
+  .body { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; margin: 36px 0 32px; }
+  .head h2 { margin-bottom: .2rem; }
+  .place { color: var(--brick); font-weight: 600; margin: 0 0 1rem; }
+  .src { font-size: .95rem; }
+  .themes { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; align-content: start; }
+  .themes li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: .95rem; color: var(--ink-soft); }
+  .themes .tag { display: table; margin-bottom: .4rem; background: var(--green); color: #fff; }
+  .mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mosaic figure { margin: 0; }
+  .mosaic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #ddd; transition: transform .3s; }
+  .mosaic a:hover img { transform: scale(1.02); }
+  .closing p { max-width: 60ch; color: #dfe6e0; }
+  .btn.light { color: #fff; border-color: #fff; }
+  @media (max-width: 820px) {
+    .body { grid-template-columns: 1fr; gap: 20px; }
+    .hero-img img { aspect-ratio: 4 / 3; }
+    .mosaic { grid-template-columns: 1fr 1fr; }
+    .mosaic figure:first-child { grid-column: 1 / -1; }
+  }
+</style>
