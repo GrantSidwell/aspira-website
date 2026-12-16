@@ -4,6 +4,7 @@ const links = [
   { href: '/brief', label: 'Brief' },
   { href: '/project', label: 'Project' },
   { href: '/model', label: '3D model' },
+  { href: '/past-work', label: 'Past work' },
   { href: '/team', label: 'Team' },
 ];
 const path = Astro.url.pathname;
@@ -29,5 +30,6 @@ const path = Astro.url.pathname;
   nav { display: flex; gap: 22px; }
   nav a { color: var(--ink-soft); text-decoration: none; font-size: .95rem; }
   nav a[aria-current='page'], nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--brick); }
+  @media (max-width: 760px) { .bar { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 6px; } nav { width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; } nav a { white-space: nowrap; } }
   @media (max-width: 560px) { .bar { gap: 10px; } nav { gap: 12px; } nav a { font-size: .85rem; } .logo { font-size: 1.2rem; gap: 8px; } .mark { width: 30px; height: 30px; font-size: .95rem; } .motto { font-size: .6rem; } }
 </style>
