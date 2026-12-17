@@ -20,7 +20,7 @@ export const hotspots: Hotspot[] = [
   {
     id: 'verge',
     label: 'Roof verge and fascia boards',
-    note: 'Paint on the verge and fascia boards has failed through age, weather and UV light. The bare timber is softening, splitting and decaying, which lets water into the roof. Strip and re-coat, and replace decayed timber.',
+    note: 'Paint on the verge and fascia boards has failed through age, weather and UV light. The bare timber is softening, splitting and decaying, which lets water into the roof. Repair and replace all the fascias.',
     position: '-3.50 3.20 19.09',
     normal: '0.02 0 1',
     rating: 3,
@@ -65,7 +65,7 @@ export const hotspots: Hotspot[] = [
   {
     id: 'moss',
     label: 'Moss and lichen on the roof',
-    note: 'Heavy moss and lichen on the slates and clay ridge tiles hold water and have pushed slates out. Given the roof\'s age, we recommend replacing all the roof coverings rather than months of biocide treatment.',
+    note: 'Heavy moss and lichen on the slates and clay ridge tiles hold water and have pushed slates out. Repair the roof and replace slates and ridge tiles where needed. The south-facing, unshaded slopes suit solar roof tiles.',
     position: '-3.40 3.44 16.00',
     normal: '-0.35 0.94 0.02',
     rating: 2,
@@ -103,7 +103,7 @@ export const hotspots: Hotspot[] = [
   {
     id: 'dpc',
     label: 'Moisture below the DPC',
-    note: 'Moisture below the damp-proof course has caused green growth on the brickwork in this one place. A chemical damp-proof course would stop it getting worse.',
+    note: 'Moisture below the damp-proof course has caused green growth on the brickwork in this one place. The cause is the drainage: add drainage outlets and clear the existing drains.',
     position: '-0.99 0.15 15.50',
     normal: '1 0 -0.05',
     rating: 2,
@@ -203,7 +203,7 @@ export const proposedHotspots: Hotspot[] = [
   {
     id: 'straw',
     label: 'Straw insulation panels',
-    note: 'Compressed straw boards line the walls and ceiling. They cut heat loss, block traffic noise from the subway and soak up echo in the busking area, so live music sounds clearer. Because the straw stores carbon as it grows, a UK straw wall comes out at about −75 kgCO₂e per m², or −7.5 tCO₂e for an indicative 100 m² of wall.',
+    note: 'Compressed straw boards line the walls and ceiling. They cut heat loss, block traffic noise from the subway and soak up echo in the busking area, so live music sounds clearer. Because the straw stores carbon as it grows, a UK straw wall comes out at about −75 kgCO₂e per m², or −37.5 tCO₂e for an indicative 500 m² of internal wall.',
     position: '0.8 -5.98 -0.6',
     normal: '0 1 0',
     level: 'Basement',
@@ -222,8 +222,8 @@ export const proposedHotspots: Hotspot[] = [
   },
   {
     id: 'solar',
-    label: 'Solar panels (Flextron CIGS)',
-    note: '15 lightweight, peel-and-stick thin-film modules (360 W each) cover the 40.25 m² roof of the south building, with no racking or roof penetrations. The 5.4 kWp system should generate about 4,860 kWh a year, saving about £1,215 and 1.0 tCO₂e a year. Estimated cost about £5,400, so simple payback is about 4.4 years.',
+    label: 'Solar roof tiles (BIPV)',
+    note: 'Building-integrated solar roof tiles replace damaged tiles on the south-facing 40.25 m² (11.5 m × 3.5 m) roof of the south building, so one repair fixes the roof and generates power. From the street it still looks like a tiled roof. At about 0.125 kWp per m² they should generate about 4,528 kWh and save about £1,132 a year.',
     position: '3.5 4.5 28.2',
     normal: '0 0.85 0.53',
     level: 'Roof',
