@@ -4,16 +4,18 @@ title: Conclusions and recommendations
 summary: What we recommend the client does next, and why.
 lead: alex
 support: matthew
-status: placeholder
+status: draft
 ---
 
 ## Our recommendation
 
 **Retain, rehabilitate and reconnect the Drum.**
 
-1. Confirm structural stability and retain viable fabric.
-2. Restore secure, step-free access, separated from parking.
-3. Reduce carbon and explore revenue for maintenance.
+- **Preservation.** Retain the existing structure and its architectural character, and prioritise making the building safe and weathertight.
+- **Rehabilitation.** Address the identified defects before undertaking the retrofit and the commercial fit-out.
+- **Sustainability.** Implement the proposed LED lighting, solar PV and straw insulation, subject to technical suitability.
+- **Connectivity.** Reinstate safe, step-free access, while retaining the existing pedestrian crossings.
+- **Long-term viability.** Establish a community social hub with commercial opportunities that support ongoing maintenance.
 
 *From Alex Robins's presentation slides.*
 
@@ -25,10 +27,8 @@ The project meets all three pillars of sustainability. The scheme improves what 
 | --- | --- |
 | Environmental | Retains the existing structure, cuts lighting energy, adds PV generation and low-carbon straw insulation, and supports biodiversity. |
 | Social | Brighter, safer lighting reopens the underpass, and shared space brings neighbours and local groups back together. |
-| Economic | Reuse avoids rebuild costs. PV could save about £1,215 a year, and LEDs with sensors lower running costs. |
+| Economic | Reuse avoids rebuild costs. PV could save about £1,132 a year, and LEDs with sensors lower running costs. |
 
 > "Connecting a whole community, not just two sides of a road."
 
 *From Matthew Wheeler's presentation slides. See [section 5](/project/05-sustainability-and-carbon) for the figures.*
-
-*Placeholder: conclusions and references (Harvard).*

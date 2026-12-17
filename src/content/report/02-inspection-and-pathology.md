@@ -35,16 +35,16 @@ We carried out an RICS-style condition survey of the drum and the single-storey 
 
 | Element | Rating | Main recommendation |
 | --- | --- | --- |
-| Roof verge and fascia boards | <span class="cr cr3">Condition rating 3</span> | Strip and re-coat; replace decayed timber |
+| Roof verge and fascia boards | <span class="cr cr3">Condition rating 3</span> | Repair and replace all the fascias |
 | Timber boards and junctions | <span class="cr cr3">Condition rating 3</span> | Investigate for wet rot; seal the junctions |
-| Eaves gutters | <span class="cr cr3">Condition rating 3</span> | Replace all the guttering |
+| Eaves gutters | <span class="cr cr3">Condition rating 3</span> | Replace all the guttering; chemical treatment against moisture |
 | Air vent and door frame sealing | <span class="cr cr3">Condition rating 3</span> | Remove decayed frames; reseal |
 | Roof edge mortar | <span class="cr cr2">Condition rating 2</span> | Replace most of the roofing; make good the rest |
-| Moss and lichen on the roof | <span class="cr cr2">Condition rating 2</span> | Replace all the roof coverings |
+| Moss and lichen on the roof | <span class="cr cr2">Condition rating 2</span> | Repair or replace where needed; south-facing slopes suit solar roof tiles |
 | Lead flashings and mortar | <span class="cr cr2">Condition rating 2</span> | Repoint; seal the flashings |
 | Drainage | <span class="cr cr2">Condition rating 2</span> | New downpipe connection and a ground-level gully |
 | Damp inside the drum | <span class="cr cr2">Condition rating 2</span> | Treat, replaster and repaint once the drainage is fixed |
-| Moisture below the DPC | <span class="cr cr2">Condition rating 2</span> | Chemical damp-proof course |
+| Moisture below the DPC | <span class="cr cr2">Condition rating 2</span> | Add drainage outlets and clear the existing drains |
 | Weepholes and brick staining | <span class="cr cr1">Condition rating 1</span> | Clean the staining; fill the weephole |
 | Cast iron downpipes | <span class="cr cr1">Condition rating 1</span> | Replace parts; treat and recoat |
 | Windows and frames | <span class="cr cr1">Condition rating 1</span> | Clean and reuse where sound; replace the rest |
@@ -60,6 +60,7 @@ We carried out an RICS-style condition survey of the drum and the single-storey 
 - **Defect 1:** the paint on the verge fascia boards at the roof edge is peeling and has failed, most likely through age, weathering and ultraviolet light. The timber is no longer protected (National Building Agency, 1987, pp. 56–59).
 - **Defect 2:** with the coating gone, UV light, wet weather and repeated wetting and drying have softened the timber, which is now splitting, brittle and decaying (National Building Agency, 1987, pp. 56–59).
 - **Why it matters:** further loss of paint and decay will let more water into the roof and hold moisture there, which could seriously harm the roof structure.
+- **Action:** repair and replace all the fascias.
 
 <div class="figs">
 <figure class="fig"><a href="/images/inspection/verge-fascia-gable.jpg" target="_blank" rel="noopener"><img src="/images/inspection/verge-fascia-gable.jpg" alt="Gable verge" loading="lazy"></a><figcaption><strong>Gable verge.</strong> Failed paint along the verge boards of the gable.</figcaption></figure>
@@ -132,7 +133,7 @@ We carried out an RICS-style condition survey of the drum and the single-storey 
 - **Defect:** a lot of moss and lichen on the slate roof and the clay ridge tiles.
 - **Cause:** age and long exposure to the weather. The ridge tiles have not moved yet, but the missing slates in the photos are probably due to the moss: a heavy build-up adds weight, holds water on each tile and can push tiles out of place. The lead flashings are also aged and stained (Hill, 2008, p. 93).
 - **Option considered:** chemical treatment and removal of the growth. This takes several months of cleaning and repeated biocide treatment, and it brings health and safety risks that need many precautions (Hill, 2008, p. 94).
-- **Our recommendation:** given the age and condition of the roof, replace all the roof coverings, both slates and clay ridge tiles. This saves time and labour, and it fits the client's aim of fully reviving the building and renewing its dated materials.
+- **Our recommendation:** repair the roof, and replace slates and ridge tiles where necessary. The south-facing, unshaded slopes are suitable for solar roof tiles, so where tiles are replaced there, one repair also generates power (see [section 5](/project/05-sustainability-and-carbon)).
 
 <div class="figs three">
 <figure class="fig"><a href="/images/inspection/moss-verge.jpg" target="_blank" rel="noopener"><img src="/images/inspection/moss-verge.jpg" alt="Moss on the verge" loading="lazy"></a><figcaption><strong>Moss on the verge.</strong> Moss and lichen along the verge and bargeboard.</figcaption></figure>
@@ -185,7 +186,7 @@ We carried out an RICS-style condition survey of the drum and the single-storey 
 
 - **Defect:** a lot of moisture below the damp-proof course (DPC). There is biological growth on the brickwork and plants growing around it.
 - **Why it matters:** this is mostly not a structural threat, as it is minor and in one place only. Left untreated it will get worse.
-- **Remedy:** a chemical damp-proof course could stop more moisture getting into the structure.
+- **Remedy:** the cause is the drainage, so add drainage outlets and clear the existing drains.
 
 <div class="figs">
 <figure class="fig"><a href="/images/inspection/dpc-moisture-brickwork.jpg" target="_blank" rel="noopener"><img src="/images/inspection/dpc-moisture-brickwork.jpg" alt="Below the DPC" loading="lazy"></a><figcaption><strong>Below the DPC.</strong> Green growth on the brickwork at the base of the wall.</figcaption></figure>

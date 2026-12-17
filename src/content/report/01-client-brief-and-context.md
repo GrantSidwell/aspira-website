@@ -20,44 +20,16 @@ Our client is **Y. Song and Associates**. Read the full [client brief](/brief).
 <figure class="fig wide"><a href="/images/context/drum-photo.jpg" target="_blank" rel="noopener"><img src="/images/context/drum-photo.jpg" alt="The Drum at the Cattle Market, a single-storey glazed drum with a conical slate roof, brick plinth and green-painted frame" loading="lazy"></a><figcaption><strong>The Drum, Cattle Market, Kingston upon Thames.</strong> Photograph: Alex Robins, 2026.</figcaption></figure>
 </div>
 
-Our reading of the brief is that the client needs:
+Our reading of the brief, and how we respond to each of the client's requirements:
 
-- an assessment of the building's defects;
-- its rehabilitation;
-- a contribution to safer, step-free pedestrian connectivity;
-- a study of how the new homes above the car park and the Kingfisher Leisure Centre will increase pedestrian crossings of the A307, as part of the case for reopening the subway;
-- sustainable regeneration;
-- a potential social hub;
-- preservation of its architectural character;
-- connectivity to heritage assets, the leisure centre and the town centre;
-- a part in the wider Cattle Market regeneration; and
-- integration with the Eden Quarter.
-
-| Policy | What it supports |
+| Client's requirement | Aspira's response |
 | --- | --- |
-| SD10 | Strategic and local regeneration |
-| D5, T2, DM12 | Inclusive design, healthy streets, accessibility |
-| SD10, SI7, G5 | Regeneration, circular economy, urban greening |
-| CS8, DM12 | Heritage, character and design |
-| CS8, T2 | Heritage and pedestrian connectivity |
-| SD10, KTC AAP | Town centre regeneration |
-| Eden Quarter | Public realm and wider regeneration |
-| D8 | Public realm |
+| **Preservation:** assess defects and preserve architectural character (CS8, DM12) | Repair the Drum, make the envelope weathertight and retain viable building fabric |
+| **Connectivity:** safe, step-free connections to heritage, leisure and the town centre (D5, T2, D8) | Reinstate the lifts, stairs and subway, with accessible toilets, LED lighting and CCTV |
+| **Sustainability:** sustainable rehabilitation and low-carbon retrofit (SD10, SI7, G5, T5) | Low-carbon retrofit, biodiverse planting and secure cycle storage |
+| **Regeneration:** a social hub supporting Cattle Market and Eden Quarter renewal (SD10, D8, KTC AAP, Eden Quarter) | Café, community instrument repair, seating and advertising, giving natural surveillance and revenue for maintenance |
 
-<p class="small">Sources: Arup (2023, p. 4); client brief; GLA (2021); RBK (2008, 2012, 2015).</p>
-
-### Scope of rehabilitation
-
-| Sustainable rehabilitation | Social and commercial uses | Public realm and access |
-| --- | --- | --- |
-| Drum, lifts and stairways | Café and retail space | Safe, step-free access |
-| Subway beneath the A307 | Advertising in the subway and lifts | External seating |
-| Accessible public toilets | Secure bicycle storage | Landscaping and planting |
-| Weathertight envelope | Revenue for maintenance | Lighting and CCTV |
-| Low-carbon retrofit and retention of existing fabric | | Wider green pedestrian route |
-| | | Biodiversity |
-
-<p class="small">Sources: client brief; Arup (2023, pp. 11–13); GLA (2021, Policies G5, D8, T2 and T5); RBK (2022, 2025a, 2025b).</p>
+<p class="small">Sources: Arup (2023, pp. 4, 11–13); GLA (2021); RBK (2008, 2012, 2015, 2022, 2025a, 2025b).</p>
 
 ## Context
 
@@ -72,8 +44,9 @@ Our reading of the brief is that the client needs:
 - Helical stairwell.
 - 14-sided conical roof.
 - Welsh slate and lead flashing.
+- 396.5 m² of usable floor space.
 
-<p class="small">Building description: Aspira site inspection (2026).</p>
+<p class="small">Sources: Aspira site inspection (2026); Ordnance Survey (2026), annotated by Alex Robins.</p>
 
 ### Historical context
 
@@ -104,13 +77,13 @@ Our reading of the brief is that the client needs:
 
 - Outside the Fairfield/Knights Park Conservation Area.
 - Not listed. Nearby Grade II assets include Kingston Museum, the Library and stone from King John's Palace.
-- Tier 2 Archaeological Priority Area and Key Views.
-- **CS8:** heritage protection and pedestrian connectivity.
-- **DM12:** inclusive design and respect for architectural character.
+- Tier 2 Archaeological Priority Area and key views.
+- **CS8:** preservation of local character and architectural identity.
+- **DM12:** protection of heritage assets and their settings.
 
 <p class="small">Sources: RBK (2012, Policies CS8 and DM12; n.d.-b).</p>
 
-### Reconnecting the town centre with nature
+### Reconnecting the town centre to nature
 
 <div class="figs">
 <figure class="fig wide"><a href="/images/context/green-route-arup.jpg" target="_blank" rel="noopener"><img src="/images/context/green-route-arup.jpg" alt="Arup illustration of the Cattle Market site with a north–south green pedestrian route and tree planting" loading="lazy"></a><figcaption><strong>A north–south green route.</strong> Illustration: Arup (2023, p. 13).</figcaption></figure>
@@ -118,32 +91,42 @@ Our reading of the brief is that the client needs:
 
 - The A307 is a barrier to pedestrian movement.
 - A north–south green route.
+- No Tree Preservation Orders, but the mature trees on the western side of Wheatfield Way will remain.
+- Aspira's biodiverse planting in the neglected beds across the site.
 - Natural surveillance, a social hub, CCTV and LED lighting.
-- Eden Quarter: increased footfall and commercial opportunities.
 
 <p class="small">Sources: Arup (2023, pp. 11–13); RBK (2022; 2025a; 2025b).</p>
 
-### Cattle Market regeneration
+### Cattle Market regeneration and transport
 
 <div class="figs">
 <figure class="fig wide"><a href="/images/context/regeneration-arup.jpg" target="_blank" rel="noopener"><img src="/images/context/regeneration-arup.jpg" alt="VU.CITY model view of the proposed Cattle Market mixed-use redevelopment, with new blocks shown in blue and yellow" loading="lazy"></a><figcaption><strong>Cattle Market redevelopment massing.</strong> Illustration: Arup (2023, pp. 27–28), VU.CITY model.</figcaption></figure>
 </div>
 
-- Mixed-use redevelopment of 198 homes (Arup feasibility study).
-- New Kingfisher Leisure Centre.
-- PTAL 5–6a, excellent public transport accessibility.
-- Kingston railway station is a 320 m walk.
-- Next to Fairfield Bus Station.
+<div class="figs">
+<figure class="fig wide"><a href="/images/context/town-centre-transport-links.jpg" target="_blank" rel="noopener"><img src="/images/context/town-centre-transport-links.jpg" alt="Kingston town centre access and connectivity map, with Kingston rail station, the bus stations and the Kingfisher Leisure Centre circled" loading="lazy"></a><figcaption><strong>Town centre access and connectivity.</strong> Illustration: Kingfisher Design and Access Statement (2022, p. 40).</figcaption></figure>
+</div>
 
-<p class="small">Sources: Arup (2023, pp. 4, 7, 11–12); RBK (2025b, para. 39).</p>
+- Mixed-use redevelopment, with potential for 198 homes, and a proposed 977-year lease at nil ground rent.
+- New Kingfisher Leisure Centre.
+- Eden Quarter SPD: increased footfall and commercial opportunities.
+- Kingston Town Centre Area Action Plan (KTC AAP): improved pedestrian links to heritage and leisure facilities.
+- PTAL 6a: excellent public transport accessibility.
+
+<p class="small">Sources: Arup (2023, pp. 4, 7, 11–12); RBK (2025b, para. 39); Montagu Evans (2024, pp. 2–5).</p>
 
 ## References
 
 - Arup (2023) *Kingston Cattlemarket: RIBA Stage 1 Report*. Arup.
 - Greater London Authority (2021) *The London Plan*. London: Greater London Authority.
+- Kingfisher Design and Access Statement (2022).
 - Kingston First (n.d.) *Kingston Sculpture Trail*.
 - Kingston University (2026) *CE7718: Group Client Report – Coursework Brief 2026/2027*.
+- Montagu Evans (2024) *Cattle Market Car Park, Kingston*.
+- Ordnance Survey (2026) *Cattle Market, Kingston upon Thames* [Map].
+- Royal Borough of Kingston upon Thames (2008) *Kingston Town Centre Area Action Plan*.
 - Royal Borough of Kingston upon Thames (2012) *Core Strategy*.
+- Royal Borough of Kingston upon Thames (2015) *Eden Quarter Supplementary Planning Document*.
 - Royal Borough of Kingston upon Thames (2022) *Transform Kingston: Asset and Development Strategy*.
 - Royal Borough of Kingston upon Thames (2025a) *Kingfisher Leisure Centre: Planning Committee Report*, 12 February.
 - Royal Borough of Kingston upon Thames (2025b) *Disposal of the Cattle Market Car Park*, 20 March.

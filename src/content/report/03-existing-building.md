@@ -14,6 +14,14 @@ Explore the same building in 3D on the [interactive model](/model).
 
 Access to the drum and subway was limited because of antisocial behaviour and security concerns, so our inspection was external only. To fill the gap, we made a request under the Environmental Information Regulations 2004 (similar to a Freedom of Information request) to the Royal Borough of Kingston upon Thames, in a private capacity. This gave us Arup's RIBA Stage 1 report (Arup, 2023), which includes detailed drawings of the Cattle Market car park, basement and subway. Those drawings showed us the existing structure, so our own existing and proposed drawings are based on it rather than on assumptions.
 
+- **Anti-social behaviour:** restricted access and limited accurate measurement on site.
+- **EIR request:** made to RBK in a private capacity, giving the RIBA Stage 1 report and full architectural drawings.
+- **Result:** the car park, basement and subway drawings fixed the existing structure, so our drawings are accurate.
+
+<div class="figs">
+<figure class="fig wide"><a href="/images/context/arup-car-park-drawing.jpg" target="_blank" rel="noopener"><img src="/images/context/arup-car-park-drawing.jpg" alt="Arup general arrangement drawing of the Cattle Market car park, with the drum and subway entrance at the west end" loading="lazy"></a><figcaption><strong>Car park and basement drawing obtained through our EIR request.</strong> The drum and subway entrance sit at the west end of the car park. Obtained from RBK through our EIR request.</figcaption></figure>
+</div>
+
 ## Plans
 
 <div class="figs">
