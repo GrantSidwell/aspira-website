@@ -36,7 +36,10 @@ const sections = (await getCollection('report')).sort((a, b) => a.data.number - 
   .video video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; }
   .video figcaption { margin-top: .5rem; }
   .secs { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-top: 40px; }
-  .sec { text-decoration: none; color: var(--ink); transition: transform .15s; }
+  .sec { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); transition: transform .15s; }
+  /* Pin the name tag to the bottom so the tags line up across each row. */
+  .sec .tag { margin-top: auto; align-self: flex-start; }
+  .sec p { margin-bottom: 1rem; }
   .sec:hover { transform: translateY(-3px); border-color: var(--brick); }
   .sec h2 { font-size: 1.35rem; margin: .4rem 0; }
   .n { font-family: var(--serif); color: var(--brick); font-size: 1.4rem; }
