@@ -11,6 +11,13 @@ const sections = (await getCollection('report')).sort((a, b) => a.data.number - 
       <p class="eyebrow">Client report</p>
       <h1>{site.project.name}</h1>
       <p class="lede">{site.project.location}. Our inspection, diagnosis and proposals, section by section.</p>
+      <figure class="video">
+        <video controls preload="metadata" playsinline poster="/video/aspira-corporate-video-poster.jpg" width="832" height="464">
+          <source src="/video/aspira-corporate-video.mp4" type="video/mp4" />
+          Your browser can't play this video. <a href="/video/aspira-corporate-video.mp4">Download it</a> instead.
+        </video>
+        <figcaption class="muted small">Aspira corporate video: the Cattle Market Drum and subway (4 min 45 s).</figcaption>
+      </figure>
       <div class="grid secs">
         {sections.map((s) => (
           <a class="card sec" href={`/project/${s.id}`}>
@@ -25,6 +32,9 @@ const sections = (await getCollection('report')).sort((a, b) => a.data.number - 
   </section>
 </Base>
 <style>
+  .video { margin: 32px 0 0; }
+  .video video { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; }
+  .video figcaption { margin-top: .5rem; }
   .secs { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-top: 40px; }
   .sec { text-decoration: none; color: var(--ink); transition: transform .15s; }
   .sec:hover { transform: translateY(-3px); border-color: var(--brick); }
